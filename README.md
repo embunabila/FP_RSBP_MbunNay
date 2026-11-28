@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | 👥 **Tim** | 🟡 **Embun** · 🟢 **Nayla** |
-| 📅 **Deadline FP** | `[isi tanggal]` |
+| 📅 **Deadline FP** | ± 5–12 Desember 2026 (1–2 minggu dari 28 Nov), `[isi tanggal pasti]` |
 | 📽️ **Slide proposal** | [KBS for Thesis Lab, Topic & Advisor Exploration — Proposal](https://claude.ai/artifact/XEcroazJtXWWv5axAbk3DW) |
 | 📊 **Data** | `RSBP_knowledge_base_data.xlsx` |
 | 💻 **Repo kode** | `[isi link GitHub]` (cara menjalankan: [bagian 10](#10--kode--cara-menjalankan)) |
@@ -43,18 +43,22 @@ Proyek kita memakai **dua** teknik KR: **Ontology** (OWL) dan **Rules** (FOL →
 | 2 | **Dataset / Knowledge Sources** | Sumber pengetahuan · **cara dikumpulkan, diekstrak, dipilih** · **contoh data** & dokumentasi sumber | Spreadsheet + kolom `source_url` + sheet `Notes` | 🟢 |
 | 3 | **Method** | KR yang dipakai & **alasan memilihnya** · mekanisme reasoning/inferensi · cara pengetahuan diolah jadi output | Ontology, 4 jenis penalaran, aturan FOL, tingkat kecocokan | 🟡 ontology · 🟢 aturan & inferensi |
 | 4 | **Implementation** | Sistem yang berfungsi · **bagaimana KR & reasoning terintegrasi** ke sistem · **contoh input → proses → output** | Aplikasi Streamlit + `queries.py` + reasoner | 🟡 |
-| 5 | **Evaluation** | Kasus uji **dan metrik** · kenapa kasus uji mewakili domain · **validasi pakar** (atau metode lain) · hasil, keterbatasan, perbaikan | [Bagian 5](#5--rencana-pengujian--evaluasi) | 🟢 + 🔵 validasi pakar |
+| 5 | **Evaluation** | Kasus uji **dan metrik** · kenapa kasus uji mewakili domain · **validasi pakar** (atau metode lain) · hasil, keterbatasan, perbaikan | [Bagian 5](#5--rencana-pengujian--evaluasi). Validasi memakai **metode lain**: uji retrospektif + validasi data | 🟢 |
 
 ### Deliverables yang dikumpulkan
 - [ ] 📝 **Laporan** berisi kelima komponen di atas
 - [ ] 🖥️ **Demo sistem** yang berjalan
 - [ ] 🧠 **Model KR**: `schema.owl` + `ontology_full.owl` + diagram ontology + daftar aturan FOL
-- [ ] 📊 **Hasil evaluasi + bukti**: tabel hasil uji, perhitungan metrik, form/rekap validasi pakar, screenshot
+- [ ] 📊 **Hasil evaluasi + bukti**: tabel hasil uji, perhitungan metrik (% lulus, Hit@5, akurasi data), screenshot
 
-### Yang belum jelas
+### Yang sudah diputuskan
 - [x] ~~Wajib ada prototipe?~~ → **Ya, sistem harus berfungsi.**
 - [x] ~~Format laporan?~~ → **Mengikuti 5 komponen di atas.**
-- [ ] Deadline tiap tahap & format presentasi akhir?
+- [x] Demo proposal → **selesai, tidak ada revisi konsep.**
+- [x] Data mahasiswa fiktif → **dipakai** (keputusan tim; hanya untuk demo, tidak menyangkut data mahasiswa asli).
+- [x] Validasi → **tanpa pakar**. Memakai "metode lain" yang diizinkan ketentuan: **uji retrospektif** (pembimbing asli TA terdahulu, Hit@5) + **validasi data** (cek pemetaan ke sumber asli).
+- [x] Deadline → **1–2 minggu lagi** (± 5–12 Des 2026).
+- [ ] Tanggal pasti deadline & format presentasi akhir?
 
 ---
 
@@ -173,7 +177,7 @@ Di aplikasi dan kode, ketiga tingkat ini ditulis **Strong / Medium / Weak**.
 
 ---
 
-### 🎤 Step 1 — Demo proposal ke dosen
+### ✅ Step 1 — Demo proposal ke dosen *(sudah selesai)*
 **Tujuan:** dapat persetujuan dan arahan.
 
 | # | Tugas | Siapa | Detail |
@@ -278,8 +282,7 @@ SELECT ?lecturer ?lab ?field WHERE {
 |---|---|---|---|
 | 5.1 | **Uji fungsional** T1–T8 | 🟢 | Jalankan di aplikasi, catat hasil + screenshot. Metrik: **% kasus lulus** |
 | 5.2 | Siapkan **data uji retrospektif** | 🟢 | Kumpulkan 10–15 TA terdahulu dari repository ITS yang **pembimbingnya termasuk 24 dosen terpilih**. ⚠️ Jangan masukkan TA ini ke knowledge base, supaya ujinya adil |
-| 5.3 | **Uji retrospektif** | 🟢 | Masukkan bidang tiap TA ke sistem → apakah **pembimbing aslinya** muncul di 5 rekomendasi teratas? Metrik: **Hit@5** |
-| 5.4 | **Validasi pakar** | 🔵 | 1–2 pakar (dosen, asisten lab, atau kakak tingkat yang sedang TA) menilai rekomendasi untuk ~5 skenario, skala 1–5. Metrik: **rata-rata skor** & **% dinilai relevan (≥ 4)** |
+| 5.3 | **Uji retrospektif** | 🟢 | Masukkan bidang tiap TA ke sistem → apakah **pembimbing aslinya** muncul di 5 rekomendasi teratas? Metrik: **Hit@5**. Ini pengganti validasi pakar |
 | 5.5 | Validasi data | 🟢 | Cek acak 10 pemetaan "kolom hijau" → **% pemetaan benar** |
 | 5.6 | *(Opsional)* Uji pengguna | 🔵 | 3–5 mahasiswa mencoba aplikasi + kuesioner singkat (mis. SUS) |
 | 5.7 | Analisis hasil, keterbatasan, perbaikan | 🔵 | Bahan bab Evaluasi |
@@ -297,8 +300,8 @@ Struktur laporan **wajib** mengikuti 5 komponen ketentuan:
 | **3. Method** | Desain ontology & alasan memilih ontology | 🟡 | Diagram, tabel property, screenshot Protégé |
 | | Aturan FOL, mekanisme inferensi, tingkat kecocokan | 🟢 | Step 3 |
 | **4. Implementation** | Arsitektur sistem · integrasi ontology + reasoner + aplikasi · contoh **input → proses → output** untuk skenario A, B, C | 🟡 | Screenshot aplikasi, `queries.py` |
-| **5. Evaluation** | Kasus uji & cakupannya · metrik & hasil · validasi pakar · keterbatasan & perbaikan | 🟢 (🔵 diskusi) | Step 5 |
-| **Lampiran** | File `.owl`, daftar aturan, contoh data, form validasi pakar | 🔵 | |
+| **5. Evaluation** | Kasus uji & cakupannya · metrik & hasil · metode validasi (retrospektif + data) · keterbatasan & perbaikan | 🟢 (🔵 diskusi) | Step 5 |
+| **Lampiran** | File `.owl`, daftar aturan, contoh data, tabel uji retrospektif | 🔵 | |
 | **Slide presentasi akhir** | Ikuti 5 bab di atas + demo langsung | 🔵 | |
 
 ---
@@ -324,16 +327,16 @@ Struktur laporan **wajib** mengikuti 5 komponen ketentuan:
 |---|---|---|---|
 | **% kasus lulus** | Kasus lulus ÷ total kasus (T1–T8) | Sistem berjalan sesuai rancangan | 100% |
 | **Hit@5** | TA terdahulu yang pembimbing aslinya muncul di 5 rekomendasi teratas ÷ total TA uji | Rekomendasi sesuai kenyataan | ≥ 60% |
-| **Skor relevansi pakar** | Rata-rata nilai 1–5 dari pakar | Rekomendasi masuk akal menurut orang yang paham domain | ≥ 4 |
-| **% relevan menurut pakar** | Rekomendasi bernilai ≥ 4 ÷ total yang dinilai | Sama, versi persentase | ≥ 70% |
 | **Akurasi pemetaan data** | Pemetaan "kolom hijau" yang benar ÷ yang dicek | Kualitas knowledge base | ≥ 80% |
 
 > 💡 Target hanya patokan awal. Yang penting di laporan: **hasilnya dijelaskan**, termasuk kenapa ada yang meleset (mis. data publikasi lama, dosen baru tanpa data).
 
-### C. Validasi pakar
-- **Siapa:** dosen (idealnya), asisten lab, atau kakak tingkat yang sedang TA di lab terkait.
-- **Caranya:** tunjukkan 5 skenario mahasiswa + hasil sistem, minta nilai 1–5 untuk tiap rekomendasi dan komentar singkat.
-- **Bukti:** simpan form atau rekap jawaban untuk lampiran.
+### C. Metode validasi (pengganti validasi pakar)
+Ketentuan mengizinkan "validasi pakar **atau metode lain**". Kita memakai:
+- **Uji retrospektif:** pembimbing asli dari TA terdahulu dipakai sebagai "jawaban dari kenyataan" (Hit@5).
+- **Validasi data:** pemetaan "kolom hijau" dicek ke sumber aslinya (akurasi pemetaan).
+
+Kalimat untuk laporan: *Instead of expert validation, the system was validated against real advisor assignments from past theses (retrospective test) and by checking data mappings against their sources.*
 
 ---
 
@@ -377,12 +380,9 @@ File: **`RSBP_knowledge_base_data.xlsx`**
 
 ## 8. ❓ Pertanyaan untuk Dosen
 
-Sebagian sudah terjawab oleh ketentuan resmi. Yang masih bisa ditanyakan:
-1. Apakah cakupan (8 lab, rekomendasi + alasan) sudah pas untuk FP?
-2. Apakah **aplikasi web sederhana** (Streamlit) sudah cukup sebagai sistem?
-3. Untuk validasi pakar, **boleh** memakai asisten lab atau kakak tingkat, atau harus dosen?
-4. Apakah metrik yang kami rencanakan (% lulus, Hit@5, skor pakar) sudah sesuai?
-5. Boleh pakai **data mahasiswa fiktif** untuk demo?
+Demo proposal sudah selesai tanpa revisi. Keputusan yang diambil dicatat di [bagian 1](#1--ketentuan-tugas-resmi). Yang masih perlu dipastikan:
+1. Tanggal pasti deadline FP.
+2. Format presentasi akhir.
 
 ---
 
@@ -390,7 +390,8 @@ Sebagian sudah terjawab oleh ketentuan resmi. Yang masih bisa ditanyakan:
 
 **Proposal**
 - [ ] 🔵 Slide terisi nama & NRP
-- [ ] 🔵 Demo proposal selesai, jawaban dosen dicatat
+- [x] 🔵 Demo proposal selesai
+- [ ] 🔵 Jawaban/masukan dosen dicatat di bagian 1
 
 **Ontology**
 - [x] 🟡 Class & object property lengkap (termasuk transitive, inverse, property chain)
@@ -409,13 +410,12 @@ Sebagian sudah terjawab oleh ketentuan resmi. Yang masih bisa ditanyakan:
 **Evaluasi**
 - [ ] 🟢 Uji fungsional T1–T8 + % lulus
 - [ ] 🟢 Data uji retrospektif (10–15 TA) + Hit@5
-- [ ] 🔵 Validasi pakar + rekap skor
 - [ ] 🟢 Akurasi pemetaan data
 
 **Laporan & presentasi**
 - [ ] 🟡 Bab 1 Introduction, Bab 3 (ontology), Bab 4 Implementation
 - [ ] 🟢 Bab 2 Knowledge Sources, Bab 3 (aturan & inferensi), Bab 5 Evaluation
-- [ ] 🔵 Lampiran: `.owl`, aturan FOL, contoh data, bukti validasi
+- [ ] 🔵 Lampiran: `.owl`, aturan FOL, contoh data, tabel uji retrospektif
 - [ ] 🔵 Slide presentasi akhir + demo
 
 ---
