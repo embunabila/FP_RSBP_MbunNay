@@ -1,0 +1,2727 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/rsbp"
+         xmlns="http://example.org/rsbp#">
+
+<owl:Ontology rdf:about="http://example.org/rsbp">
+  <rdfs:label xml:lang="en">Thesis Lab, Topic &amp; Advisor Exploration Ontology - Informatics ITS</rdfs:label>
+  <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">schema v2</owl:versionInfo>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#subFieldOf">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#ResearchField"/>
+  <rdfs:range rdf:resource="#ResearchField"/>
+  <rdfs:comment xml:lang="en">Field x is a sub-field of y. Transitive (rule R1).</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#focusesOn">
+  <rdfs:domain rdf:resource="#Lab"/>
+  <rdfs:range rdf:resource="#ResearchField"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#memberOf">
+  <rdfs:domain rdf:resource="#Lecturer"/>
+  <rdfs:range rdf:resource="#Lab"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasExpertise">
+  <rdfs:domain rdf:resource="#Lecturer"/>
+  <rdfs:range rdf:resource="#ResearchField"/>
+  <rdfs:comment xml:lang="en">Officially recorded expertise (not inferred).</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#writtenBy">
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Lecturer"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#authorOf">
+  <owl:inverseOf rdf:resource="#writtenBy"/>
+  <rdfs:domain rdf:resource="#Lecturer"/>
+  <rdfs:range rdf:resource="#Publication"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#discusses">
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#ResearchField"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasExperienceIn">
+  <rdfs:domain rdf:resource="#Lecturer"/>
+  <rdfs:range rdf:resource="#ResearchField"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#authorOf"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#discusses"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment xml:lang="en">Inferred by the reasoner: authorOf o discusses -&gt; hasExperienceIn (rule R4). Do not fill in manually.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#relatedTo">
+  <rdfs:domain rdf:resource="#ThesisTopic"/>
+  <rdfs:range rdf:resource="#ResearchField"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasInterest">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#ResearchField"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#proposes">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#ThesisTopic"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasProcess">
+  <rdfs:domain rdf:resource="#Lab"/>
+  <rdfs:range rdf:resource="#AdvisingProcess"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasName">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment xml:lang="en">Display name of a lab, lecturer, field, or student. (Not "name", because .name in owlready2 already holds the IRI local name.)</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#title">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment xml:lang="en">Title of a publication or thesis topic.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#year">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:comment xml:lang="en">Year of a publication/topic. Leave empty when unknown (Open World).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sourceUrl">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment xml:lang="en">Source URL, stored as a plain string (owlready2 writes Python str as xsd:string; anyURI made the ontology inconsistent).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#evidenceSource">
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment xml:lang="en">Evidence source: "portal 2025-26" can give Strong; "handbook 2021" gives Medium. Use exactly one of: recorded / portal 2025-26 / handbook 2021.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#abbreviation">
+  <rdfs:domain rdf:resource="#Lab"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment xml:lang="en">Lab abbreviation, e.g. MCI, KCV.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#description">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment xml:lang="en">Free-text description, e.g. a lab focus or the content of an advising process.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sourceType">
+  <rdfs:domain rdf:resource="#ThesisTopic"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment xml:lang="en">past thesis (S1) / lab research / lab output (HKI).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Student">
+  <rdfs:label xml:lang="en">Student</rdfs:label>
+  <rdfs:comment xml:lang="en">Fictional students for the demo.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ThesisTopic">
+  <rdfs:label xml:lang="en">Thesis Topic</rdfs:label>
+  <rdfs:comment xml:lang="en">A topic proposed by a student, or an example topic (past thesis, lab research, lab IP output).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ResearchField">
+  <rdfs:label xml:lang="en">Research Field</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Lab">
+  <rdfs:label xml:lang="en">Lab</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Lecturer">
+  <rdfs:label xml:lang="en">Lecturer</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Publication">
+  <rdfs:label xml:lang="en">Publication</rdfs:label>
+  <rdfs:comment xml:lang="en">Evidence of lecturer expertise: publications/topics from the staff handbook (~2021) or the Scholar ITS portal (2025-2026).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AdvisingProcess">
+  <rdfs:label xml:lang="en">Advising Process</rdfs:label>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#ArtificialIntelligence">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Artificial Intelligence</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MachineLearning">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ArtificialIntelligence"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Machine Learning</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DeepLearning">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#MachineLearning"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deep Learning</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ComputerVision">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ArtificialIntelligence"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Computer Vision</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DigitalImageProcessing">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ComputerVision"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Digital Image Processing</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BiomedicalComputing">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ArtificialIntelligence"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Biomedical Computing</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataMining">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ArtificialIntelligence"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data Mining</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SocialMediaAnalysis">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#DataMining"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Social Media Analysis</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#InformationRetrieval">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ArtificialIntelligence"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Information Retrieval</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Robotics">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ArtificialIntelligence"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Robotics</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#KnowledgeEngineering">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ArtificialIntelligence"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knowledge Engineering</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#KnowledgeRepresentation">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#KnowledgeEngineering"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knowledge Representation</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ontology">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#KnowledgeRepresentation"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ontology</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#KnowledgeGraph">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#KnowledgeRepresentation"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knowledge Graph</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SoftwareEngineering">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Software Engineering</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SoftwareTesting">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#SoftwareEngineering"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Software Testing</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SoftwareQualityAssurance">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#SoftwareEngineering"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Software Quality Assurance</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SoftwareProjectManagement">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#SoftwareEngineering"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Software Project Management</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SoftwareArchitecture">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#SoftwareEngineering"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Software Architecture</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GameSoftwareDevelopment">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#SoftwareEngineering"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Game Software Development</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ComputerNetworks">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Computer Networks</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WirelessNetworks">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ComputerNetworks"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wireless Networks</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#InternetOfThings">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ComputerNetworks"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Internet of Things</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MultimediaNetworking">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ComputerNetworks"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multimedia Networking</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cybersecurity">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ComputerNetworks"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cybersecurity</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NetworkSecurity">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#Cybersecurity"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Information and Network Security</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MalwareDetection">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#Cybersecurity"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Malware Detection</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DigitalForensics">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#Cybersecurity"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Digital Forensics</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DistributedComputing">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Distributed Computing</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DistributedSystems">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#DistributedComputing"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Distributed Systems</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CloudComputing">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#DistributedComputing"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloud Computing</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GridSystems">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#DistributedComputing"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Grid Systems</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MobileComputing">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#DistributedComputing"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mobile Computing</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PervasiveComputing">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#DistributedComputing"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pervasive Computing and Sensor Networks</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GraphicsInteractionGames">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Graphics, Interaction and Games</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GameDevelopment">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#GraphicsInteractionGames"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Game Development</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EducationalGames">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#GameDevelopment"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Educational Games and Simulation</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IntelligentGames">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#GameDevelopment"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intelligent Games</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ComputerAnimation3D">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#GraphicsInteractionGames"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Computer Animation and 3D Modelling</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ExtendedReality">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#GraphicsInteractionGames"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Virtual / Augmented Reality</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HumanComputerInteraction">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#GraphicsInteractionGames"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Human-Computer Interaction</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UXDesign">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#HumanComputerInteraction"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">User Experience Design</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AlgorithmsProgramming">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Algorithms and Programming</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AlgorithmDesignAnalysis">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#AlgorithmsProgramming"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Algorithm Design and Analysis</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProgrammingLanguages">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#AlgorithmsProgramming"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programming Models and Languages</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FrameworkBasedDevelopment">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#AlgorithmsProgramming"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Framework-Based Development</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#InterfaceBasedProgramming">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#AlgorithmsProgramming"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Interface-Based Programming</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MobileProgramming">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#AlgorithmsProgramming"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mobile Programming</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#InformationManagement">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Information Management</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EnterpriseSystems">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#InformationManagement"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Enterprise Systems</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BusinessProcessManagement">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#EnterpriseSystems"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Business Process Management</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GeographicInformationSystems">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#InformationManagement"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Geographic Information Systems</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ITAuditGovernance">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#InformationManagement"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IT Audit and Governance</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DistributedDatabases">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#InformationManagement"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Distributed Databases</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BigData">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#InformationManagement"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Big Data</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ModelingComputation">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Modelling and Applied Computation</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ModelingSimulation">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ModelingComputation"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Modelling and Simulation</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ScientificForecasting">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ModelingComputation"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scientific Forecasting</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Optimization">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ModelingComputation"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Optimisation</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ScientificComputing">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ModelingComputation"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scientific Computing</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutomataModeling">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ModelingComputation"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Automata Modelling</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GraphModeling">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ModelingComputation"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Graph Modelling</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MultivariateDataAnalysis">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ModelingComputation"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multivariate Data Analysis</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NaturalLanguageProcessing">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ArtificialIntelligence"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Natural Language Processing</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RecommenderSystems">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#ArtificialIntelligence"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Recommender Systems</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RequirementsEngineering">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#SoftwareEngineering"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Requirements Engineering</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LargeLanguageModels">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <subFieldOf rdf:resource="#NaturalLanguageProcessing"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Large Language Models</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Process_General">
+  <rdf:type rdf:resource="#AdvisingProcess"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Topic: proposed by the student or offered by the lecturer (both happen). Advisor: chosen by the student. Requirement: no special requirement; slots usually go first come, first served. First step: the student messages the advisor they want.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lab_RPL">
+  <rdf:type rdf:resource="#Lab"/>
+  <hasProcess rdf:resource="#Process_General"/>
+  <focusesOn rdf:resource="#SoftwareTesting"/>
+  <focusesOn rdf:resource="#SoftwareQualityAssurance"/>
+  <focusesOn rdf:resource="#SoftwareProjectManagement"/>
+  <focusesOn rdf:resource="#SoftwareArchitecture"/>
+  <focusesOn rdf:resource="#GameSoftwareDevelopment"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lab. Rekayasa Perangkat Lunak</hasName>
+  <abbreviation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RPL</abbreviation>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Software testing, software project management, reducing software defect risk, game software development</description>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-rekayasa-perangkat-lunak/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lab_KBJ">
+  <rdf:type rdf:resource="#Lab"/>
+  <hasProcess rdf:resource="#Process_General"/>
+  <focusesOn rdf:resource="#NetworkSecurity"/>
+  <focusesOn rdf:resource="#GridSystems"/>
+  <focusesOn rdf:resource="#MultimediaNetworking"/>
+  <focusesOn rdf:resource="#MobileComputing"/>
+  <focusesOn rdf:resource="#DistributedSystems"/>
+  <focusesOn rdf:resource="#CloudComputing"/>
+  <focusesOn rdf:resource="#DigitalForensics"/>
+  <focusesOn rdf:resource="#PervasiveComputing"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lab. Komputasi Berbasis Jaringan</hasName>
+  <abbreviation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KBJ</abbreviation>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Secure network infrastructure, grid systems, standards-based network applications, network-based multimedia</description>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-komputasi-berbasis-jaringan/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lab_KCV">
+  <rdf:type rdf:resource="#Lab"/>
+  <hasProcess rdf:resource="#Process_General"/>
+  <focusesOn rdf:resource="#DigitalImageProcessing"/>
+  <focusesOn rdf:resource="#ComputerVision"/>
+  <focusesOn rdf:resource="#DataMining"/>
+  <focusesOn rdf:resource="#BiomedicalComputing"/>
+  <focusesOn rdf:resource="#InformationRetrieval"/>
+  <focusesOn rdf:resource="#Robotics"/>
+  <focusesOn rdf:resource="#SocialMediaAnalysis"/>
+  <focusesOn rdf:resource="#MultivariateDataAnalysis"/>
+  <focusesOn rdf:resource="#DeepLearning"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lab. Komputasi Cerdas dan Visi</hasName>
+  <abbreviation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KCV</abbreviation>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Image data processing (biomedicine, industry), applying intelligent systems, modelling and optimising real systems</description>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-komputasi-cerdas-dan-visi/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lab_NETICS">
+  <rdf:type rdf:resource="#Lab"/>
+  <hasProcess rdf:resource="#Process_General"/>
+  <focusesOn rdf:resource="#ComputerNetworks"/>
+  <focusesOn rdf:resource="#NetworkSecurity"/>
+  <focusesOn rdf:resource="#WirelessNetworks"/>
+  <focusesOn rdf:resource="#InternetOfThings"/>
+  <focusesOn rdf:resource="#MalwareDetection"/>
+  <focusesOn rdf:resource="#MachineLearning"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lab. Teknologi Jaringan dan Keamanan Siber Cerdas</hasName>
+  <abbreviation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NETICS</abbreviation>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Network architectures following current standards, network security implementation</description>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-arsitektur-dan-jaringan-komputer/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lab_GIGA">
+  <rdf:type rdf:resource="#Lab"/>
+  <hasProcess rdf:resource="#Process_General"/>
+  <focusesOn rdf:resource="#GameDevelopment"/>
+  <focusesOn rdf:resource="#EducationalGames"/>
+  <focusesOn rdf:resource="#IntelligentGames"/>
+  <focusesOn rdf:resource="#ComputerAnimation3D"/>
+  <focusesOn rdf:resource="#ExtendedReality"/>
+  <focusesOn rdf:resource="#HumanComputerInteraction"/>
+  <focusesOn rdf:resource="#UXDesign"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lab. Grafika, Interaksi, Gim dan Analitik</hasName>
+  <abbreviation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GIGA</abbreviation>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Game design and development, 3D modelling, VR/AR with game engines, human-computer interaction, UX</description>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-grafika-interaksi-dan-game/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lab_AP">
+  <rdf:type rdf:resource="#Lab"/>
+  <hasProcess rdf:resource="#Process_General"/>
+  <focusesOn rdf:resource="#AlgorithmDesignAnalysis"/>
+  <focusesOn rdf:resource="#ProgrammingLanguages"/>
+  <focusesOn rdf:resource="#FrameworkBasedDevelopment"/>
+  <focusesOn rdf:resource="#InterfaceBasedProgramming"/>
+  <focusesOn rdf:resource="#MobileProgramming"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lab. Algoritma dan Pemrograman</hasName>
+  <abbreviation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AP</abbreviation>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Algorithm design and analysis, programming models and languages, framework-based and mobile applications</description>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-algoritma-dan-pemrograman/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lab_MCI">
+  <rdf:type rdf:resource="#Lab"/>
+  <hasProcess rdf:resource="#Process_General"/>
+  <focusesOn rdf:resource="#EnterpriseSystems"/>
+  <focusesOn rdf:resource="#KnowledgeEngineering"/>
+  <focusesOn rdf:resource="#GeographicInformationSystems"/>
+  <focusesOn rdf:resource="#ITAuditGovernance"/>
+  <focusesOn rdf:resource="#DistributedDatabases"/>
+  <focusesOn rdf:resource="#BigData"/>
+  <focusesOn rdf:resource="#BusinessProcessManagement"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lab. Manajemen Cerdas Informasi</hasName>
+  <abbreviation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MCI</abbreviation>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Enterprise systems, knowledge engineering, GIS, IT audit and governance, distributed databases, big data</description>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-manajemen-cerdas-informasi/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lab_PKT">
+  <rdf:type rdf:resource="#Lab"/>
+  <hasProcess rdf:resource="#Process_General"/>
+  <focusesOn rdf:resource="#ModelingSimulation"/>
+  <focusesOn rdf:resource="#ScientificForecasting"/>
+  <focusesOn rdf:resource="#Optimization"/>
+  <focusesOn rdf:resource="#ScientificComputing"/>
+  <focusesOn rdf:resource="#AutomataModeling"/>
+  <focusesOn rdf:resource="#GraphModeling"/>
+  <focusesOn rdf:resource="#MultivariateDataAnalysis"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lab. Pemodelan dan Komputasi Terapan</hasName>
+  <abbreviation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PKT</abbreviation>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Modelling and simulation, scientific forecasting, optimisation, scientific computing</description>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-pemodelan-dan-komputasi-terapan/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_SitiRochimah">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_RPL"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Ir. Siti Rochimah, M.T, Ph.D.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-siti-rochimah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_DanielOSiahaan">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_RPL"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Daniel O. Siahaan, S.Kom. M.Sc, PD.Eng.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-daniel-oranova/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_UmiLailiYuhana">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_RPL"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Dr. Ir. Umi Laili Yuhana, S.Kom., M.Sc.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-umi-laili-yuhana/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_TohariAhmad">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_KBJ"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Ir. Tohari Ahmad, S.Kom, MIT, Ph.D</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-tohari-ahmad/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_BagusJatiSantoso">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_KBJ"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bagus Jati Santoso, S.Kom., Ph.D.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-bagus-jati-santoso/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_HudanStudiawan">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_KBJ"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hudan Studiawan, S.Kom., M.Kom., Ph.D.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-hudan-studiawan/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_NanikSuciati">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_KCV"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Dr. Eng. Nanik Suciati, S.Kom, M.Kom.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-nanik-suciati/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_ChastineFatichah">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_KCV"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Dr. Eng. Chastine Fatichah, S.Kom, M.Kom.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-chastine-fatichah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_DiniAdniNavastara">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_KCV"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dini Adni Navastara, S.Kom, M.Sc.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/dini-adni-navastara/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_RoyyanaMuslimIjtihadie">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_NETICS"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Royyana Muslim Ijtihadie, S.Kom., M.Kom., Ph.D.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-royyana-muslim-ijtihadie/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_RadityoAnggoro">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_NETICS"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr. Radityo Anggoro, S.Kom, M.Sc.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-radityo-anggoro/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_BaskoroAdiP">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_NETICS"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr. Baskoro Adi P., S.Kom., M.Kom.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-baskoro-adi/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_WijayantiNurulKhotimah">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_GIGA"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wijayanti Nurul Khotimah, S.Kom., M.Sc., Ph.D.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-wijayanti-nurul-khotimah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_DarlisHerumurti">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_GIGA"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr. Eng. Darlis Herumurti, S.Kom., M.Kom.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-darlis-herumurti/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_AnnyYuniarti">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_GIGA"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr. Anny Yuniarti, S.Kom., M.Comp.Sc.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-anny-yuniarti/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_DwiSunaryono">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_AP"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr. Ir. Dwi Sunaryono, S.Kom., M.Kom.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-dwi-sunaryono/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_YudhiPurwananto">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_AP"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr. Yudhi Purwananto, S.Kom., M.Kom.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-yudhi-purwananto/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_DianaPurwitasari">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_AP"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Dr. Diana Purwitasari, S.Kom., M.Sc.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-diana-purwitasari/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_RatihNurEstiAnggraini">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_MCI"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ir. Ratih Nur Esti Anggraini, S.Kom., M.Sc., Ph.D.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-ratih-nur-esti-anggraini/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_RiyanartoSarno">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_MCI"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Drs. Ec. Ir. Riyanarto Sarno, M.Sc., Ph.D.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-riyanarto-sarno/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_NurulFajrinAriyani">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_MCI"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nurul Fajrin Ariyani, S.Kom., M.Sc.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-nurul-fajrin-ariyani/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_BilqisAmaliah">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_PKT"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr. Ir. Bilqis Amaliah, S.Kom, M.Kom.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/profil-bilqis-amaliah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_MuhamadHilmilMuchtarAdityaPradana">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_PKT"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr. Eng. Muhamad Hilmil Muchtar Aditya Pradana, S.Kom, M.Sc.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/id/profil-muhamad-hilmil/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lec_IlhamGuratAdillion">
+  <rdf:type rdf:resource="#Lecturer"/>
+  <memberOf rdf:resource="#Lab_PKT"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ilham Gurat Adillion, S.Kom, M.Eng.</hasName>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/id/profil-ilham-gurat/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_001">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deep learning</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_002">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sentiment analysis</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_003">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cell image classification</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_004">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">facial image inpainting with GANs</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_005">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SocialMediaAnalysis"/>
+  <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">spam detection on social media</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_006">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">smart parking detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_007">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SocialMediaAnalysis"/>
+  <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">crowdsourced event detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_008">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_NanikSuciati"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">face recognition</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_009">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_NanikSuciati"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3D reconstruction</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_010">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalImageProcessing"/>
+  <writtenBy rdf:resource="#Lec_NanikSuciati"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">batik and carving classification</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_011">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_NanikSuciati"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">fish species classification</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_012">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_NanikSuciati"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sign language recognition</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_013">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_NanikSuciati"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">facial expression recognition</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_014">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">vehicle classification from CCTV</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_015">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">facial expression recognition</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_016">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">human activity recognition</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_017">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">opinion spam detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_018">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">drowsiness detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_019">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_TohariAhmad"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">data hiding / steganography</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_020">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_TohariAhmad"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intrusion detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_021">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerNetworks"/>
+  <writtenBy rdf:resource="#Lec_TohariAhmad"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">software-defined networking</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_022">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#PervasiveComputing"/>
+  <writtenBy rdf:resource="#Lec_TohariAhmad"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">wireless sensor networks</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_023">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_TohariAhmad"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cancellable fingerprints</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_024">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_HudanStudiawan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">digital forensics</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_025">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_HudanStudiawan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">log anomaly detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_026">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <writtenBy rdf:resource="#Lec_HudanStudiawan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sentiment analysis in forensic timelines</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_027">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_HudanStudiawan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">event log abstraction</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_028">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DistributedDatabases"/>
+  <writtenBy rdf:resource="#Lec_BagusJatiSantoso"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">top-k dominating and skyline queries</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_029">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DistributedSystems"/>
+  <writtenBy rdf:resource="#Lec_BagusJatiSantoso"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">web service composition</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_030">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <writtenBy rdf:resource="#Lec_BagusJatiSantoso"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">container-based cloud resources</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_031">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#PervasiveComputing"/>
+  <writtenBy rdf:resource="#Lec_BagusJatiSantoso"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">healthcare wearable middleware</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_032">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exploit detection with recurrent neural networks</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_033">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">low-rate attack detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_034">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">autoencoders</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_035">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SSH attack log clustering</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_036">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">e-voting security</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_037">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ModelingSimulation"/>
+  <writtenBy rdf:resource="#Lec_YudhiPurwananto"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">aircraft conflict detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_038">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#Optimization"/>
+  <writtenBy rdf:resource="#Lec_YudhiPurwananto"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">multi-objective optimization</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_039">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#Optimization"/>
+  <writtenBy rdf:resource="#Lec_YudhiPurwananto"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">collision avoidance</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_040">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">text classification with deep learning</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_041">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SocialMediaAnalysis"/>
+  <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">social network analysis</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_042">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ArtificialIntelligence"/>
+  <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">fuzzy decision-making</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_043">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SocialMediaAnalysis"/>
+  <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">COVID-19 Twitter analysis</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_044">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#RecommenderSystems"/>
+  <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">expert recommendation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_045">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_DwiSunaryono"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">electronic nose signal processing</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_046">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <writtenBy rdf:resource="#Lec_DwiSunaryono"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">graph-based process model discovery</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_047">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_DwiSunaryono"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">fraud detection with hidden Markov models</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_048">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#Optimization"/>
+  <writtenBy rdf:resource="#Lec_BilqisAmaliah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">transportation problem initial solutions</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_049">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#GraphModeling"/>
+  <writtenBy rdf:resource="#Lec_BilqisAmaliah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">shortest-path algorithms</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_050">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_RoyyanaMuslimIjtihadie"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">honeypots</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_051">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <writtenBy rdf:resource="#Lec_RoyyanaMuslimIjtihadie"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">virtual machine allocation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_052">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#WirelessNetworks"/>
+  <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VANET routing</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_053">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cloud security audit with encryption</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_054">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#PervasiveComputing"/>
+  <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">wireless sensor data aggregation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_055">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">face-recognition attendance</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_056">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">steganography</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_057">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <writtenBy rdf:resource="#Lec_RiyanartoSarno"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">process discovery</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_058">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_RiyanartoSarno"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">electronic nose signal processing</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_059">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <writtenBy rdf:resource="#Lec_RiyanartoSarno"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3D DICOM reconstruction</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_060">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_RiyanartoSarno"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">anomaly detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_061">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#KnowledgeRepresentation"/>
+  <discusses rdf:resource="#RecommenderSystems"/>
+  <writtenBy rdf:resource="#Lec_RiyanartoSarno"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">semantic recommendation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_062">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_RatihNurEstiAnggraini"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">requirement satisfaction</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_063">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_RatihNurEstiAnggraini"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">requirement correlation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_064">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareEngineering"/>
+  <writtenBy rdf:resource="#Lec_RatihNurEstiAnggraini"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">adaptive and evolving systems</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_065">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ArtificialIntelligence"/>
+  <writtenBy rdf:resource="#Lec_RatihNurEstiAnggraini"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">fuzzy representation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_066">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <writtenBy rdf:resource="#Lec_SitiRochimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">code clone detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_067">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareProjectManagement"/>
+  <writtenBy rdf:resource="#Lec_SitiRochimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">effort estimation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_068">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <writtenBy rdf:resource="#Lec_SitiRochimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ISO/IEC 25010 quality models</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_069">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_SitiRochimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">non-functional requirements</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_070">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_SitiRochimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">requirements traceability</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_071">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <writtenBy rdf:resource="#Lec_SitiRochimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">process mining</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_072">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <writtenBy rdf:resource="#Lec_DanielOSiahaan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">security vulnerability prediction</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_073">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_DanielOSiahaan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NLP for user stories</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_074">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareArchitecture"/>
+  <writtenBy rdf:resource="#Lec_DanielOSiahaan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">UML design similarity</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_075">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#GameDevelopment"/>
+  <writtenBy rdf:resource="#Lec_DanielOSiahaan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">game design</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_076">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#KnowledgeEngineering"/>
+  <writtenBy rdf:resource="#Lec_UmiLailiYuhana"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">rule-based expert systems</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_077">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <writtenBy rdf:resource="#Lec_UmiLailiYuhana"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">automatic question classification</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_078">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_UmiLailiYuhana"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">non-functional requirements classification</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_079">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_DarlisHerumurti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">vehicle detection in satellite images</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_080">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#Robotics"/>
+  <writtenBy rdf:resource="#Lec_DarlisHerumurti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EEG-based robot control</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_081">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalImageProcessing"/>
+  <writtenBy rdf:resource="#Lec_DarlisHerumurti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">local binary patterns</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_082">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_DarlisHerumurti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">butterfly image detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_083">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_AnnyYuniarti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3D reconstruction</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_084">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_AnnyYuniarti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">face recognition</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_085">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <writtenBy rdf:resource="#Lec_AnnyYuniarti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deep learning</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_086">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ExtendedReality"/>
+  <writtenBy rdf:resource="#Lec_AnnyYuniarti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VR therapy</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_087">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_WijayantiNurulKhotimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sign language recognition</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_088">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalImageProcessing"/>
+  <writtenBy rdf:resource="#Lec_WijayantiNurulKhotimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hyperspectral image classification</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_089">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ExtendedReality"/>
+  <writtenBy rdf:resource="#Lec_WijayantiNurulKhotimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VR rehabilitation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_H_090">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_WijayantiNurulKhotimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">decision trees</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/wp-content/uploads/sites/44/2020/04/Appendix-4.12-Staff-Handbook-Department-of-Informatics.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_15">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_RatihNurEstiAnggraini"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hybrid ML Model for Streaming Anomaly Detection in Banking Transactions</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/ratih-nur-esti-anggraini/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_16">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_RatihNurEstiAnggraini"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cog-CoT: Cognitive Chain-of-Thought Framework for Educational QA</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/ratih-nur-esti-anggraini/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_17">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_RatihNurEstiAnggraini"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CNN-LSTM for Sentiment and Emotion Classification on TikTok Reviews</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/ratih-nur-esti-anggraini/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_18">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_TohariAhmad"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Survey on steganography of medical images</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/tohari-ahmad/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_19">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_TohariAhmad"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P2P Botnet Detection Using Feature Selection and Radius-SMOTE</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/tohari-ahmad/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_20">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_TohariAhmad"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Transformer-Based Model for Drone Forensic Analysis</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/tohari-ahmad/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_21">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_HudanStudiawan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Transformer-Based Model for Drone Forensic Analysis</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/hudan-studiawan/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_22">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_HudanStudiawan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Drone and UAV Forensics: A Hands-On Approach</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/hudan-studiawan/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_23">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_HudanStudiawan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DroPTC: drone flight log forensics with contrastive learning</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/hudan-studiawan/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_24">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <writtenBy rdf:resource="#Lec_RiyanartoSarno"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3D CNN with Multi-ROI Features for Alzheimer's Classification from Brain MRI</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/riyanarto-sarno/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_25">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <writtenBy rdf:resource="#Lec_RiyanartoSarno"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BPMN graph transformation parser library</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/riyanarto-sarno/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_26">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <discusses rdf:resource="#DistributedDatabases"/>
+  <writtenBy rdf:resource="#Lec_BagusJatiSantoso"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hyperledger Fabric-based carbon footprint monitoring</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/bagus-jati-santoso/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_27">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <discusses rdf:resource="#DistributedDatabases"/>
+  <writtenBy rdf:resource="#Lec_BagusJatiSantoso"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ML-Driven Resource Provisioning in Cloud Environments</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/bagus-jati-santoso/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_28">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <discusses rdf:resource="#DistributedDatabases"/>
+  <writtenBy rdf:resource="#Lec_BagusJatiSantoso"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NORA-AKA authentication protocol for 5G</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/bagus-jati-santoso/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_29">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalImageProcessing"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_NanikSuciati"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">YOLOv8n for Construction Site Safety Detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/nanik-suciati/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_30">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalImageProcessing"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_NanikSuciati"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Skin Cancer Classification with Residual Multihead CNN</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/nanik-suciati/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_31">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalImageProcessing"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_NanikSuciati"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Breast ultrasound segmentation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/nanik-suciati/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_32">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#Robotics"/>
+  <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sputum smear microscopy dataset for tuberculosis detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/chastine-fatichah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_33">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#Robotics"/>
+  <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deepfake Face Verification Using Vision Language Models</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/chastine-fatichah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_34">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#Robotics"/>
+  <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">LLM-based Human-robot Interaction for robotic arms</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/chastine-fatichah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_35">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalImageProcessing"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#ScientificForecasting"/>
+  <writtenBy rdf:resource="#Lec_WijayantiNurulKhotimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wavelet transformer LightGBM for irradiance forecasting</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/wijayanti-nurul-khotimah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_36">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalImageProcessing"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#ScientificForecasting"/>
+  <writtenBy rdf:resource="#Lec_WijayantiNurulKhotimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CNN for Soil Nutrient Estimation Using Hyperspectral Imaging</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/wijayanti-nurul-khotimah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_37">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalImageProcessing"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#ScientificForecasting"/>
+  <writtenBy rdf:resource="#Lec_WijayantiNurulKhotimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Few-Shot Hyperspectral Image Classification</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/wijayanti-nurul-khotimah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_38">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#Optimization"/>
+  <discusses rdf:resource="#RecommenderSystems"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_IlhamGuratAdillion"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Supply Average Method for the Transportation Problem</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/ilham-gurat-adillion/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_39">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#Optimization"/>
+  <discusses rdf:resource="#RecommenderSystems"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_IlhamGuratAdillion"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multi-Agent RL for Lecturer Performance Recommendation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/ilham-gurat-adillion/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_40">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#Optimization"/>
+  <discusses rdf:resource="#RecommenderSystems"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <writtenBy rdf:resource="#Lec_IlhamGuratAdillion"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Findme-scholar: contextual researcher recommender system</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/ilham-gurat-adillion/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_41">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#Ontology"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <discusses rdf:resource="#KnowledgeEngineering"/>
+  <discusses rdf:resource="#KnowledgeRepresentation"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <writtenBy rdf:resource="#Lec_NurulFajrinAriyani"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">There's No Such Thing as Simple Reasoning for LLMs</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/nurul-fajrin-ariyani/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_42">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#Ontology"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <discusses rdf:resource="#KnowledgeEngineering"/>
+  <discusses rdf:resource="#KnowledgeRepresentation"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <writtenBy rdf:resource="#Lec_NurulFajrinAriyani"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Can Language Models Learn Embeddings of Propositional Logic Assertions?</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/nurul-fajrin-ariyani/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_43">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#Ontology"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <discusses rdf:resource="#KnowledgeEngineering"/>
+  <discusses rdf:resource="#KnowledgeRepresentation"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <writtenBy rdf:resource="#Lec_NurulFajrinAriyani"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A Decision Tree Knowledge-based System for Reviewing Research Ethics Protocol</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/nurul-fajrin-ariyani/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_44">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SocialMediaAnalysis"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multi-Label SDG Classification of Scientific Articles</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/diana-purwitasari/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_45">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SocialMediaAnalysis"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Conflict Detection of Functional Requirements with Rule-Based System</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/diana-purwitasari/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_46">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SocialMediaAnalysis"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Social Network Analysis of Peer Learning</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/diana-purwitasari/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_47">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anomaly-Based Network Intrusion Detection for Low-Rate Attacks</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/baskoro-adi-pratomo/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_48">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Event Reconstruction from Forensic Timeline</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/baskoro-adi-pratomo/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_49">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#DigitalForensics"/>
+  <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Forensic Event Reconstruction of Web Attacks</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/baskoro-adi-pratomo/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_50">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CloudX: cloud native GPU resource management</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/dini-adni-navastara/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_51">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DiLLeMa: distributed LLM inference</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/dini-adni-navastara/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_52">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">YOLO object detection in constrained environments</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/dini-adni-navastara/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_53">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <writtenBy rdf:resource="#Lec_RoyyanaMuslimIjtihadie"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PANTAS: energy-aware task scheduling in edge-cloud computing</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/royyana-muslim-ijtihadie/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_54">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <writtenBy rdf:resource="#Lec_RoyyanaMuslimIjtihadie"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anomaly Detection in Application Logs with LSTM</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/royyana-muslim-ijtihadie/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_55">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <discusses rdf:resource="#CloudComputing"/>
+  <writtenBy rdf:resource="#Lec_RoyyanaMuslimIjtihadie"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Graph-Based Classification for Botnet Detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/royyana-muslim-ijtihadie/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_56">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#WirelessNetworks"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HAD-5G: Hybrid Deep Learning for Attack Classification</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/radityo-anggoro/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_57">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#WirelessNetworks"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Phishing URL Detection Framework</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/radityo-anggoro/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_58">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#WirelessNetworks"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
+  <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AODV-based VANET Next-Hop Selection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/radityo-anggoro/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_59">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#GameDevelopment"/>
+  <discusses rdf:resource="#IntelligentGames"/>
+  <writtenBy rdf:resource="#Lec_DarlisHerumurti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Balinese Gamelan Classification Using Mel-CRNN</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/darlis-herumurti/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_60">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#GameDevelopment"/>
+  <discusses rdf:resource="#IntelligentGames"/>
+  <writtenBy rdf:resource="#Lec_DarlisHerumurti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GAN Architectures for Grayscale Image Generation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/darlis-herumurti/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_61">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#GameDevelopment"/>
+  <discusses rdf:resource="#IntelligentGames"/>
+  <writtenBy rdf:resource="#Lec_DarlisHerumurti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reusable AI Pathfinding Framework for 2D Platformer Games</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/darlis-herumurti/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_62">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#ExtendedReality"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_AnnyYuniarti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Brain Tumor MRI Classification with EfficientNetV2</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/anny-yuniarti/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_63">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#ExtendedReality"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_AnnyYuniarti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Face detection in 360-degree video with YOLOv8</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/anny-yuniarti/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_64">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#ExtendedReality"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_AnnyYuniarti"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MSTGNet for video-level deception detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/anny-yuniarti/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_65">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_DanielOSiahaan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multi-Label Hate Speech Detection for Indonesian Platforms</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/daniel-oranova-siahaan/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_66">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_DanielOSiahaan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rulebook-driven Decision Support System for Game-based Assessment</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/daniel-oranova-siahaan/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_67">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
+  <writtenBy rdf:resource="#Lec_DanielOSiahaan"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Graph-based Code Clone Detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/daniel-oranova-siahaan/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_68">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareEngineering"/>
+  <discusses rdf:resource="#SoftwareProjectManagement"/>
+  <discusses rdf:resource="#KnowledgeEngineering"/>
+  <writtenBy rdf:resource="#Lec_UmiLailiYuhana"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Agile Agility Model for Vocational Software Education</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/umi-laili-yuhana/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_69">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareEngineering"/>
+  <discusses rdf:resource="#SoftwareProjectManagement"/>
+  <discusses rdf:resource="#KnowledgeEngineering"/>
+  <writtenBy rdf:resource="#Lec_UmiLailiYuhana"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rulebook-driven Decision Support System for Game-based Assessment</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/umi-laili-yuhana/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_70">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareEngineering"/>
+  <discusses rdf:resource="#SoftwareProjectManagement"/>
+  <discusses rdf:resource="#KnowledgeEngineering"/>
+  <writtenBy rdf:resource="#Lec_UmiLailiYuhana"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Antasena: AI maritime surveillance and anomaly detection</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/umi-laili-yuhana/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_71">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareEngineering"/>
+  <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <writtenBy rdf:resource="#Lec_SitiRochimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Agile Principles in Vocational Software Education</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/siti-rochimah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_72">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareEngineering"/>
+  <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <writtenBy rdf:resource="#Lec_SitiRochimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SLR on RESTful API Code Generation</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/siti-rochimah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_73">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#SoftwareEngineering"/>
+  <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <writtenBy rdf:resource="#Lec_SitiRochimah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E-Government Adoption: A Systematic Literature Review</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/siti-rochimah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_74">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#Optimization"/>
+  <discusses rdf:resource="#AlgorithmDesignAnalysis"/>
+  <writtenBy rdf:resource="#Lec_YudhiPurwananto"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hybrid Swarm Optimizer for Gear Train Design</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/yudhi-purwananto/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_75">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#Optimization"/>
+  <discusses rdf:resource="#AlgorithmDesignAnalysis"/>
+  <writtenBy rdf:resource="#Lec_YudhiPurwananto"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IndoBERT-LLaMA for Aspect-based Sentiment Analysis</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/yudhi-purwananto/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_76">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#Optimization"/>
+  <discusses rdf:resource="#AlgorithmDesignAnalysis"/>
+  <writtenBy rdf:resource="#Lec_YudhiPurwananto"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dynamic Programming and FFT for Hash Collision</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/yudhi-purwananto/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_77">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_DwiSunaryono"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gravitation sampling for imbalanced data streams</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/dwi-sunaryono/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_78">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_DwiSunaryono"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deepfake face verification with vision-language models</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/dwi-sunaryono/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_79">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_DwiSunaryono"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Skin-lesion classification</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/dwi-sunaryono/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_80">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#KnowledgeGraph"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#Optimization"/>
+  <writtenBy rdf:resource="#Lec_BilqisAmaliah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cost Supply Method for the Transportation Problem</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/bilqis-amaliah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_81">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#KnowledgeGraph"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#Optimization"/>
+  <writtenBy rdf:resource="#Lec_BilqisAmaliah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Driver Behavior Based Ride-Hailing Dispatch</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/bilqis-amaliah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_82">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#KnowledgeGraph"/>
+  <discusses rdf:resource="#DeepLearning"/>
+  <discusses rdf:resource="#Optimization"/>
+  <writtenBy rdf:resource="#Lec_BilqisAmaliah"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knowledge Graph-Grounded BDI Architecture for LLM Multi-Agent Orchestration</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/bilqis-amaliah/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_83">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ModelingSimulation"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_MuhamadHilmilMuchtarAdityaPradana"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lightweight Multi-Object Tracking</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/muhamad-hilmil-muchtar-aditya-pradana/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_84">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ModelingSimulation"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_MuhamadHilmilMuchtarAdityaPradana"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Zero-Shot HS Code Classification in Container Screening</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/muhamad-hilmil-muchtar-aditya-pradana/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pub_Topic_85">
+  <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ModelingSimulation"/>
+  <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <writtenBy rdf:resource="#Lec_MuhamadHilmilMuchtarAdityaPradana"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Disaster Monitoring From Tweets with Named Entity Recognition</title>
+  <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://scholar.its.ac.id/en/persons/muhamad-hilmil-muchtar-aditya-pradana/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_01">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#Ontology"/>
+  <relatedTo rdf:resource="#KnowledgeRepresentation"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Perancangan Ontologi Untuk Pemodelan Data Pada Virtual Chatbot Assistant (Studi Kasus gifood.id)</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">past thesis (S1)</sourceType>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://repository.its.ac.id/65590</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_02">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
+  <relatedTo rdf:resource="#ComputerVision"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Implementation of Convolutional Neural Network for the Classification of Object in Images</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">past thesis (S1)</sourceType>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://core.ac.uk/download/291471419.pdf</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_03">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
+  <relatedTo rdf:resource="#ComputerVision"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pengenalan Wajah pada Aplikasi Sistem Kehadiran Mahasiswa (SIKEMAS) dengan Metode CNN</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">past thesis (S1)</sourceType>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://repository.its.ac.id/60557</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_04">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
+  <relatedTo rdf:resource="#ComputerVision"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Klasifikasi Citra Menggunakan Convolutional Neural Network (CNN) Pada Caltech 101</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">past thesis (S1)</sourceType>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2016</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://repository.its.ac.id/48842</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_05">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DigitalImageProcessing"/>
+  <relatedTo rdf:resource="#BiomedicalComputing"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deteksi Subtipe Acute Lymphoblastic Leukemia pada Citra Mikroskopis Sel Darah</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_06">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
+  <relatedTo rdf:resource="#BiomedicalComputing"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Automatic Medical Report Generation Berdasarkan Citra Medis</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_07">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#EducationalGames"/>
+  <relatedTo rdf:resource="#HumanComputerInteraction"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gamifikasi Adaptif untuk Meningkatkan Efektivitas Pengerjaan Tugas Akhir Mahasiswa</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_08">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
+  <relatedTo rdf:resource="#ComputerVision"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Penghitung dan Pengukur Kecepatan Kendaraan Berbasis Deep Learning untuk Survei Lalu Lintas</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_09">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
+  <relatedTo rdf:resource="#ComputerVision"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deteksi Ketersediaan Slot Parkir dari Dua Kamera yang Overlap Menggunakan YOLO dan Image Stitching</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_10">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
+  <relatedTo rdf:resource="#ComputerVision"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pengenalan Pelat Nomor Kendaraan Menggunakan Convolutional Recurrent Neural Network</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_11">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
+  <relatedTo rdf:resource="#NaturalLanguageProcessing"/>
+  <relatedTo rdf:resource="#ComputerVision"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pengenalan Lingkungan bagi Tuna Netra Menggunakan Image Captioning Berbasis Deep Learning</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_12">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#SocialMediaAnalysis"/>
+  <relatedTo rdf:resource="#NaturalLanguageProcessing"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Incident Report: Deteksi Kejadian Penting di Perkotaan melalui Crowdsourcing Data Media Sosial</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab output (HKI)</sourceType>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-manajemen-cerdas-informasi/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_13">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DataMining"/>
+  <relatedTo rdf:resource="#NaturalLanguageProcessing"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Consumer Preference Extractor (CP-Extractor)</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab output (HKI)</sourceType>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-manajemen-cerdas-informasi/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_14">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#DigitalImageProcessing"/>
+  <relatedTo rdf:resource="#BiomedicalComputing"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aplikasi DICOM 3D Repository untuk Citra Medis</title>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab output (HKI)</sourceType>
+  <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</year>
+  <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-manajemen-cerdas-informasi/</sourceUrl>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Student_A">
+  <rdf:type rdf:resource="#Student"/>
+  <proposes rdf:resource="#Topic_Demo_A"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Demo A (has a topic)</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_Demo_A">
+  <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#KnowledgeGraph"/>
+  <relatedTo rdf:resource="#NaturalLanguageProcessing"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knowledge graph-based question answering for thesis advisor search</title>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Student_B">
+  <rdf:type rdf:resource="#Student"/>
+  <hasInterest rdf:resource="#KnowledgeGraph"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Demo B (has an interest)</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Student_C">
+  <rdf:type rdf:resource="#Student"/>
+  <hasInterest rdf:resource="#ComputerVision"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Demo C (chose a lab)</hasName>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Student"/>
+    <rdf:Description rdf:about="#ThesisTopic"/>
+    <rdf:Description rdf:about="#ResearchField"/>
+    <rdf:Description rdf:about="#Lab"/>
+    <rdf:Description rdf:about="#Lecturer"/>
+    <rdf:Description rdf:about="#Publication"/>
+    <rdf:Description rdf:about="#AdvisingProcess"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
