@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+app_old.py
+schema_test.owl
+schema_v1.owl
+~$*.xlsx
+*.docx
