@@ -555,6 +555,11 @@
   <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Large Language Models</hasName>
 </owl:NamedIndividual>
 
+<owl:NamedIndividual rdf:about="#QuantumComputing">
+  <rdf:type rdf:resource="#ResearchField"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Quantum Computing</hasName>
+</owl:NamedIndividual>
+
 <owl:NamedIndividual rdf:about="#Process_General">
   <rdf:type rdf:resource="#AdvisingProcess"/>
   <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Topic: proposed by the student or offered by the lecturer (both happen). Advisor: chosen by the student. Requirement: no special requirement; slots usually go first come, first served. First step: the student messages the advisor they want.</description>
@@ -883,8 +888,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_H_004">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">facial image inpainting with GANs</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
@@ -1210,8 +1215,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_H_040">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">text classification with deep learning</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
@@ -1328,8 +1333,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_H_053">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#CloudComputing"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
   <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cloud security audit with encryption</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">handbook 2021</evidenceSource>
@@ -1673,10 +1678,10 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_15">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
   <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <writtenBy rdf:resource="#Lec_RatihNurEstiAnggraini"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hybrid ML Model for Streaming Anomaly Detection in Banking Transactions</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -1686,10 +1691,10 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_16">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
   <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <writtenBy rdf:resource="#Lec_RatihNurEstiAnggraini"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cog-CoT: Cognitive Chain-of-Thought Framework for Educational QA</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -1699,10 +1704,10 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_17">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
   <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <writtenBy rdf:resource="#Lec_RatihNurEstiAnggraini"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CNN-LSTM for Sentiment and Emotion Classification on TikTok Reviews</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -1712,8 +1717,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_18">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#DigitalForensics"/>
   <writtenBy rdf:resource="#Lec_TohariAhmad"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Survey on steganography of medical images</title>
@@ -1724,8 +1729,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_19">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#DigitalForensics"/>
   <writtenBy rdf:resource="#Lec_TohariAhmad"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P2P Botnet Detection Using Feature Selection and Radius-SMOTE</title>
@@ -1736,8 +1741,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_20">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#DigitalForensics"/>
   <writtenBy rdf:resource="#Lec_TohariAhmad"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Transformer-Based Model for Drone Forensic Analysis</title>
@@ -1781,9 +1786,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_24">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
   <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#BusinessProcessManagement"/>
   <writtenBy rdf:resource="#Lec_RiyanartoSarno"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3D CNN with Multi-ROI Features for Alzheimer's Classification from Brain MRI</title>
@@ -1794,9 +1799,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_25">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
   <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#BusinessProcessManagement"/>
   <writtenBy rdf:resource="#Lec_RiyanartoSarno"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BPMN graph transformation parser library</title>
@@ -1807,9 +1812,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_26">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalForensics"/>
   <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#CloudComputing"/>
-  <discusses rdf:resource="#DigitalForensics"/>
   <discusses rdf:resource="#DistributedDatabases"/>
   <writtenBy rdf:resource="#Lec_BagusJatiSantoso"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hyperledger Fabric-based carbon footprint monitoring</title>
@@ -1820,9 +1825,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_27">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalForensics"/>
   <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#CloudComputing"/>
-  <discusses rdf:resource="#DigitalForensics"/>
   <discusses rdf:resource="#DistributedDatabases"/>
   <writtenBy rdf:resource="#Lec_BagusJatiSantoso"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ML-Driven Resource Provisioning in Cloud Environments</title>
@@ -1833,9 +1838,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_28">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#DigitalForensics"/>
   <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#CloudComputing"/>
-  <discusses rdf:resource="#DigitalForensics"/>
   <discusses rdf:resource="#DistributedDatabases"/>
   <writtenBy rdf:resource="#Lec_BagusJatiSantoso"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NORA-AKA authentication protocol for 5G</title>
@@ -1846,10 +1851,10 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_29">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
   <discusses rdf:resource="#DigitalImageProcessing"/>
   <discusses rdf:resource="#DeepLearning"/>
-  <discusses rdf:resource="#BiomedicalComputing"/>
-  <discusses rdf:resource="#ComputerVision"/>
   <writtenBy rdf:resource="#Lec_NanikSuciati"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">YOLOv8n for Construction Site Safety Detection</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -1859,10 +1864,10 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_30">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
   <discusses rdf:resource="#DigitalImageProcessing"/>
   <discusses rdf:resource="#DeepLearning"/>
-  <discusses rdf:resource="#BiomedicalComputing"/>
-  <discusses rdf:resource="#ComputerVision"/>
   <writtenBy rdf:resource="#Lec_NanikSuciati"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Skin Cancer Classification with Residual Multihead CNN</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -1872,10 +1877,10 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_31">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
   <discusses rdf:resource="#DigitalImageProcessing"/>
   <discusses rdf:resource="#DeepLearning"/>
-  <discusses rdf:resource="#BiomedicalComputing"/>
-  <discusses rdf:resource="#ComputerVision"/>
   <writtenBy rdf:resource="#Lec_NanikSuciati"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Breast ultrasound segmentation</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -1885,9 +1890,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_32">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
-  <discusses rdf:resource="#BiomedicalComputing"/>
   <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#Robotics"/>
   <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sputum smear microscopy dataset for tuberculosis detection</title>
@@ -1898,9 +1903,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_33">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
-  <discusses rdf:resource="#BiomedicalComputing"/>
   <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#Robotics"/>
   <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deepfake Face Verification Using Vision Language Models</title>
@@ -1911,9 +1916,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_34">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
-  <discusses rdf:resource="#BiomedicalComputing"/>
   <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#BiomedicalComputing"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#Robotics"/>
   <writtenBy rdf:resource="#Lec_ChastineFatichah"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">LLM-based Human-robot Interaction for robotic arms</title>
@@ -1960,9 +1965,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_38">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
   <discusses rdf:resource="#Optimization"/>
   <discusses rdf:resource="#RecommenderSystems"/>
-  <discusses rdf:resource="#MachineLearning"/>
   <writtenBy rdf:resource="#Lec_IlhamGuratAdillion"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Supply Average Method for the Transportation Problem</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -1972,9 +1977,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_39">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
   <discusses rdf:resource="#Optimization"/>
   <discusses rdf:resource="#RecommenderSystems"/>
-  <discusses rdf:resource="#MachineLearning"/>
   <writtenBy rdf:resource="#Lec_IlhamGuratAdillion"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multi-Agent RL for Lecturer Performance Recommendation</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -1984,9 +1989,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_40">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#MachineLearning"/>
   <discusses rdf:resource="#Optimization"/>
   <discusses rdf:resource="#RecommenderSystems"/>
-  <discusses rdf:resource="#MachineLearning"/>
   <writtenBy rdf:resource="#Lec_IlhamGuratAdillion"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Findme-scholar: contextual researcher recommender system</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -1997,10 +2002,10 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_41">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#Ontology"/>
-  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
   <discusses rdf:resource="#KnowledgeEngineering"/>
   <discusses rdf:resource="#KnowledgeRepresentation"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
   <writtenBy rdf:resource="#Lec_NurulFajrinAriyani"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">There's No Such Thing as Simple Reasoning for LLMs</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2011,10 +2016,10 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_42">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#Ontology"/>
-  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
   <discusses rdf:resource="#KnowledgeEngineering"/>
   <discusses rdf:resource="#KnowledgeRepresentation"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
   <writtenBy rdf:resource="#Lec_NurulFajrinAriyani"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Can Language Models Learn Embeddings of Propositional Logic Assertions?</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2025,10 +2030,10 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_43">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#Ontology"/>
-  <discusses rdf:resource="#BusinessProcessManagement"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
   <discusses rdf:resource="#KnowledgeEngineering"/>
   <discusses rdf:resource="#KnowledgeRepresentation"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
   <writtenBy rdf:resource="#Lec_NurulFajrinAriyani"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A Decision Tree Knowledge-based System for Reviewing Research Ethics Protocol</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2039,9 +2044,9 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_44">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#SocialMediaAnalysis"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
-  <discusses rdf:resource="#RequirementsEngineering"/>
   <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multi-Label SDG Classification of Scientific Articles</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2052,9 +2057,9 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_45">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#SocialMediaAnalysis"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
-  <discusses rdf:resource="#RequirementsEngineering"/>
   <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Conflict Detection of Functional Requirements with Rule-Based System</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2065,9 +2070,9 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_46">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#SocialMediaAnalysis"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
-  <discusses rdf:resource="#RequirementsEngineering"/>
   <writtenBy rdf:resource="#Lec_DianaPurwitasari"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Social Network Analysis of Peer Learning</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2078,8 +2083,8 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_47">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#MachineLearning"/>
-  <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#DigitalForensics"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
   <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anomaly-Based Network Intrusion Detection for Low-Rate Attacks</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2090,8 +2095,8 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_48">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#MachineLearning"/>
-  <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#DigitalForensics"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
   <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Event Reconstruction from Forensic Timeline</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2102,8 +2107,8 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_49">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#MachineLearning"/>
-  <discusses rdf:resource="#NetworkSecurity"/>
   <discusses rdf:resource="#DigitalForensics"/>
+  <discusses rdf:resource="#NetworkSecurity"/>
   <writtenBy rdf:resource="#Lec_BaskoroAdiP"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Forensic Event Reconstruction of Web Attacks</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2113,8 +2118,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_50">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#CloudComputing"/>
   <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CloudX: cloud native GPU resource management</title>
@@ -2125,8 +2130,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_51">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#CloudComputing"/>
   <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DiLLeMa: distributed LLM inference</title>
@@ -2137,8 +2142,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_52">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#CloudComputing"/>
   <writtenBy rdf:resource="#Lec_DiniAdniNavastara"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">YOLO object detection in constrained environments</title>
@@ -2149,9 +2154,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_53">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#CloudComputing"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NetworkSecurity"/>
-  <discusses rdf:resource="#CloudComputing"/>
   <writtenBy rdf:resource="#Lec_RoyyanaMuslimIjtihadie"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PANTAS: energy-aware task scheduling in edge-cloud computing</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2161,9 +2166,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_54">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#CloudComputing"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NetworkSecurity"/>
-  <discusses rdf:resource="#CloudComputing"/>
   <writtenBy rdf:resource="#Lec_RoyyanaMuslimIjtihadie"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anomaly Detection in Application Logs with LSTM</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2173,9 +2178,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_55">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#CloudComputing"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NetworkSecurity"/>
-  <discusses rdf:resource="#CloudComputing"/>
   <writtenBy rdf:resource="#Lec_RoyyanaMuslimIjtihadie"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Graph-Based Classification for Botnet Detection</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2185,8 +2190,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_56">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#WirelessNetworks"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NetworkSecurity"/>
   <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HAD-5G: Hybrid Deep Learning for Attack Classification</title>
@@ -2197,8 +2202,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_57">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#WirelessNetworks"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NetworkSecurity"/>
   <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Phishing URL Detection Framework</title>
@@ -2209,8 +2214,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_58">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#WirelessNetworks"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NetworkSecurity"/>
   <writtenBy rdf:resource="#Lec_RadityoAnggoro"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AODV-based VANET Next-Hop Selection</title>
@@ -2221,8 +2226,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_59">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#GameDevelopment"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#IntelligentGames"/>
   <writtenBy rdf:resource="#Lec_DarlisHerumurti"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Balinese Gamelan Classification Using Mel-CRNN</title>
@@ -2233,8 +2238,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_60">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#GameDevelopment"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#IntelligentGames"/>
   <writtenBy rdf:resource="#Lec_DarlisHerumurti"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GAN Architectures for Grayscale Image Generation</title>
@@ -2245,8 +2250,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_61">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#GameDevelopment"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#IntelligentGames"/>
   <writtenBy rdf:resource="#Lec_DarlisHerumurti"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reusable AI Pathfinding Framework for 2D Platformer Games</title>
@@ -2257,9 +2262,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_62">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#ExtendedReality"/>
-  <discusses rdf:resource="#ComputerVision"/>
   <writtenBy rdf:resource="#Lec_AnnyYuniarti"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Brain Tumor MRI Classification with EfficientNetV2</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2269,9 +2274,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_63">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#ExtendedReality"/>
-  <discusses rdf:resource="#ComputerVision"/>
   <writtenBy rdf:resource="#Lec_AnnyYuniarti"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Face detection in 360-degree video with YOLOv8</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2281,9 +2286,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_64">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#ExtendedReality"/>
-  <discusses rdf:resource="#ComputerVision"/>
   <writtenBy rdf:resource="#Lec_AnnyYuniarti"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MSTGNet for video-level deception detection</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2294,9 +2299,9 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_65">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
-  <discusses rdf:resource="#RequirementsEngineering"/>
   <writtenBy rdf:resource="#Lec_DanielOSiahaan"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multi-Label Hate Speech Detection for Indonesian Platforms</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2307,9 +2312,9 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_66">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
-  <discusses rdf:resource="#RequirementsEngineering"/>
   <writtenBy rdf:resource="#Lec_DanielOSiahaan"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rulebook-driven Decision Support System for Game-based Assessment</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2320,9 +2325,9 @@
 <owl:NamedIndividual rdf:about="#Pub_Topic_67">
   <rdf:type rdf:resource="#Publication"/>
   <discusses rdf:resource="#SoftwareQualityAssurance"/>
+  <discusses rdf:resource="#RequirementsEngineering"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
-  <discusses rdf:resource="#RequirementsEngineering"/>
   <writtenBy rdf:resource="#Lec_DanielOSiahaan"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Graph-based Code Clone Detection</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2332,9 +2337,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_68">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#KnowledgeEngineering"/>
   <discusses rdf:resource="#SoftwareEngineering"/>
   <discusses rdf:resource="#SoftwareProjectManagement"/>
-  <discusses rdf:resource="#KnowledgeEngineering"/>
   <writtenBy rdf:resource="#Lec_UmiLailiYuhana"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Agile Agility Model for Vocational Software Education</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2344,9 +2349,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_69">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#KnowledgeEngineering"/>
   <discusses rdf:resource="#SoftwareEngineering"/>
   <discusses rdf:resource="#SoftwareProjectManagement"/>
-  <discusses rdf:resource="#KnowledgeEngineering"/>
   <writtenBy rdf:resource="#Lec_UmiLailiYuhana"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rulebook-driven Decision Support System for Game-based Assessment</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2356,9 +2361,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_70">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#KnowledgeEngineering"/>
   <discusses rdf:resource="#SoftwareEngineering"/>
   <discusses rdf:resource="#SoftwareProjectManagement"/>
-  <discusses rdf:resource="#KnowledgeEngineering"/>
   <writtenBy rdf:resource="#Lec_UmiLailiYuhana"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Antasena: AI maritime surveillance and anomaly detection</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2401,9 +2406,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_74">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
   <discusses rdf:resource="#Optimization"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#AlgorithmDesignAnalysis"/>
   <writtenBy rdf:resource="#Lec_YudhiPurwananto"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hybrid Swarm Optimizer for Gear Train Design</title>
@@ -2414,9 +2419,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_75">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
   <discusses rdf:resource="#Optimization"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#AlgorithmDesignAnalysis"/>
   <writtenBy rdf:resource="#Lec_YudhiPurwananto"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IndoBERT-LLaMA for Aspect-based Sentiment Analysis</title>
@@ -2427,9 +2432,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_76">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
   <discusses rdf:resource="#Optimization"/>
+  <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#AlgorithmDesignAnalysis"/>
   <writtenBy rdf:resource="#Lec_YudhiPurwananto"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dynamic Programming and FFT for Hash Collision</title>
@@ -2440,10 +2445,10 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_77">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
-  <discusses rdf:resource="#MachineLearning"/>
-  <discusses rdf:resource="#BusinessProcessManagement"/>
   <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
   <writtenBy rdf:resource="#Lec_DwiSunaryono"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gravitation sampling for imbalanced data streams</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2453,10 +2458,10 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_78">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
-  <discusses rdf:resource="#MachineLearning"/>
-  <discusses rdf:resource="#BusinessProcessManagement"/>
   <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
   <writtenBy rdf:resource="#Lec_DwiSunaryono"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deepfake face verification with vision-language models</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2466,10 +2471,10 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_79">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
-  <discusses rdf:resource="#MachineLearning"/>
-  <discusses rdf:resource="#BusinessProcessManagement"/>
   <discusses rdf:resource="#ComputerVision"/>
+  <discusses rdf:resource="#MachineLearning"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
+  <discusses rdf:resource="#BusinessProcessManagement"/>
   <writtenBy rdf:resource="#Lec_DwiSunaryono"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Skin-lesion classification</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2479,8 +2484,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_80">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
   <discusses rdf:resource="#KnowledgeGraph"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#Optimization"/>
   <writtenBy rdf:resource="#Lec_BilqisAmaliah"/>
@@ -2492,8 +2497,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_81">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
   <discusses rdf:resource="#KnowledgeGraph"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#Optimization"/>
   <writtenBy rdf:resource="#Lec_BilqisAmaliah"/>
@@ -2505,8 +2510,8 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_82">
   <rdf:type rdf:resource="#Publication"/>
-  <discusses rdf:resource="#LargeLanguageModels"/>
   <discusses rdf:resource="#KnowledgeGraph"/>
+  <discusses rdf:resource="#LargeLanguageModels"/>
   <discusses rdf:resource="#DeepLearning"/>
   <discusses rdf:resource="#Optimization"/>
   <writtenBy rdf:resource="#Lec_BilqisAmaliah"/>
@@ -2518,9 +2523,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_83">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
   <discusses rdf:resource="#ModelingSimulation"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
-  <discusses rdf:resource="#ComputerVision"/>
   <writtenBy rdf:resource="#Lec_MuhamadHilmilMuchtarAdityaPradana"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lightweight Multi-Object Tracking</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2530,9 +2535,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_84">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
   <discusses rdf:resource="#ModelingSimulation"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
-  <discusses rdf:resource="#ComputerVision"/>
   <writtenBy rdf:resource="#Lec_MuhamadHilmilMuchtarAdityaPradana"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Zero-Shot HS Code Classification in Container Screening</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2542,9 +2547,9 @@
 
 <owl:NamedIndividual rdf:about="#Pub_Topic_85">
   <rdf:type rdf:resource="#Publication"/>
+  <discusses rdf:resource="#ComputerVision"/>
   <discusses rdf:resource="#ModelingSimulation"/>
   <discusses rdf:resource="#NaturalLanguageProcessing"/>
-  <discusses rdf:resource="#ComputerVision"/>
   <writtenBy rdf:resource="#Lec_MuhamadHilmilMuchtarAdityaPradana"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Disaster Monitoring From Tweets with Named Entity Recognition</title>
   <evidenceSource rdf:datatype="http://www.w3.org/2001/XMLSchema#string">portal 2025-26</evidenceSource>
@@ -2564,8 +2569,8 @@
 
 <owl:NamedIndividual rdf:about="#Topic_02">
   <rdf:type rdf:resource="#ThesisTopic"/>
-  <relatedTo rdf:resource="#DeepLearning"/>
   <relatedTo rdf:resource="#ComputerVision"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Implementation of Convolutional Neural Network for the Classification of Object in Images</title>
   <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">past thesis (S1)</sourceType>
   <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</year>
@@ -2574,8 +2579,8 @@
 
 <owl:NamedIndividual rdf:about="#Topic_03">
   <rdf:type rdf:resource="#ThesisTopic"/>
-  <relatedTo rdf:resource="#DeepLearning"/>
   <relatedTo rdf:resource="#ComputerVision"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pengenalan Wajah pada Aplikasi Sistem Kehadiran Mahasiswa (SIKEMAS) dengan Metode CNN</title>
   <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">past thesis (S1)</sourceType>
   <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</year>
@@ -2584,8 +2589,8 @@
 
 <owl:NamedIndividual rdf:about="#Topic_04">
   <rdf:type rdf:resource="#ThesisTopic"/>
-  <relatedTo rdf:resource="#DeepLearning"/>
   <relatedTo rdf:resource="#ComputerVision"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Klasifikasi Citra Menggunakan Convolutional Neural Network (CNN) Pada Caltech 101</title>
   <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">past thesis (S1)</sourceType>
   <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2016</year>
@@ -2594,8 +2599,8 @@
 
 <owl:NamedIndividual rdf:about="#Topic_05">
   <rdf:type rdf:resource="#ThesisTopic"/>
-  <relatedTo rdf:resource="#DigitalImageProcessing"/>
   <relatedTo rdf:resource="#BiomedicalComputing"/>
+  <relatedTo rdf:resource="#DigitalImageProcessing"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deteksi Subtipe Acute Lymphoblastic Leukemia pada Citra Mikroskopis Sel Darah</title>
   <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
   <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
@@ -2603,8 +2608,8 @@
 
 <owl:NamedIndividual rdf:about="#Topic_06">
   <rdf:type rdf:resource="#ThesisTopic"/>
-  <relatedTo rdf:resource="#DeepLearning"/>
   <relatedTo rdf:resource="#BiomedicalComputing"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Automatic Medical Report Generation Berdasarkan Citra Medis</title>
   <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
   <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
@@ -2621,8 +2626,8 @@
 
 <owl:NamedIndividual rdf:about="#Topic_08">
   <rdf:type rdf:resource="#ThesisTopic"/>
-  <relatedTo rdf:resource="#DeepLearning"/>
   <relatedTo rdf:resource="#ComputerVision"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Penghitung dan Pengukur Kecepatan Kendaraan Berbasis Deep Learning untuk Survei Lalu Lintas</title>
   <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
   <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
@@ -2630,8 +2635,8 @@
 
 <owl:NamedIndividual rdf:about="#Topic_09">
   <rdf:type rdf:resource="#ThesisTopic"/>
-  <relatedTo rdf:resource="#DeepLearning"/>
   <relatedTo rdf:resource="#ComputerVision"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deteksi Ketersediaan Slot Parkir dari Dua Kamera yang Overlap Menggunakan YOLO dan Image Stitching</title>
   <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
   <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
@@ -2639,8 +2644,8 @@
 
 <owl:NamedIndividual rdf:about="#Topic_10">
   <rdf:type rdf:resource="#ThesisTopic"/>
-  <relatedTo rdf:resource="#DeepLearning"/>
   <relatedTo rdf:resource="#ComputerVision"/>
+  <relatedTo rdf:resource="#DeepLearning"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pengenalan Pelat Nomor Kendaraan Menggunakan Convolutional Recurrent Neural Network</title>
   <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
   <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
@@ -2648,9 +2653,9 @@
 
 <owl:NamedIndividual rdf:about="#Topic_11">
   <rdf:type rdf:resource="#ThesisTopic"/>
+  <relatedTo rdf:resource="#ComputerVision"/>
   <relatedTo rdf:resource="#DeepLearning"/>
   <relatedTo rdf:resource="#NaturalLanguageProcessing"/>
-  <relatedTo rdf:resource="#ComputerVision"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pengenalan Lingkungan bagi Tuna Netra Menggunakan Image Captioning Berbasis Deep Learning</title>
   <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab research</sourceType>
   <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/?p=3210</sourceUrl>
@@ -2678,37 +2683,12 @@
 
 <owl:NamedIndividual rdf:about="#Topic_14">
   <rdf:type rdf:resource="#ThesisTopic"/>
-  <relatedTo rdf:resource="#DigitalImageProcessing"/>
   <relatedTo rdf:resource="#BiomedicalComputing"/>
+  <relatedTo rdf:resource="#DigitalImageProcessing"/>
   <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aplikasi DICOM 3D Repository untuk Citra Medis</title>
   <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lab output (HKI)</sourceType>
   <year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</year>
   <sourceUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.its.ac.id/informatika/laboratorium-manajemen-cerdas-informasi/</sourceUrl>
-</owl:NamedIndividual>
-
-<owl:NamedIndividual rdf:about="#Student_A">
-  <rdf:type rdf:resource="#Student"/>
-  <proposes rdf:resource="#Topic_Demo_A"/>
-  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Demo A (has a topic)</hasName>
-</owl:NamedIndividual>
-
-<owl:NamedIndividual rdf:about="#Topic_Demo_A">
-  <rdf:type rdf:resource="#ThesisTopic"/>
-  <relatedTo rdf:resource="#KnowledgeGraph"/>
-  <relatedTo rdf:resource="#NaturalLanguageProcessing"/>
-  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knowledge graph-based question answering for thesis advisor search</title>
-</owl:NamedIndividual>
-
-<owl:NamedIndividual rdf:about="#Student_B">
-  <rdf:type rdf:resource="#Student"/>
-  <hasInterest rdf:resource="#KnowledgeGraph"/>
-  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Demo B (has an interest)</hasName>
-</owl:NamedIndividual>
-
-<owl:NamedIndividual rdf:about="#Student_C">
-  <rdf:type rdf:resource="#Student"/>
-  <hasInterest rdf:resource="#ComputerVision"/>
-  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Demo C (chose a lab)</hasName>
 </owl:NamedIndividual>
 
 <owl:AllDisjointClasses>

@@ -21,7 +21,7 @@ def descendants(onto, field):
     return [f for f in onto.ResearchField.instances() if field in ancestors(f)]
 
 
-def path_text(field, parent):
+def chain(field, parent):
     def walk(f, trail):
         if f == parent:
             return trail
@@ -30,8 +30,11 @@ def path_text(field, parent):
             if r:
                 return r
         return None
-    trail = walk(field, [field]) or [field, parent]
-    return " -> ".join(label(f) for f in trail)
+    return walk(field, [field]) or [field, parent]
+
+
+def path_text(field, parent):
+    return " -> ".join(label(f) for f in chain(field, parent))
 
 
 def _evidence(lecturer, field):
@@ -55,13 +58,14 @@ def _better(current, new):
 def recommend(onto, fields):
     lecturers = {}
     for lec in onto.Lecturer.instances():
-        best, reasons = None, []
+        best, reasons, path = None, [], None
         for f in fields:
             ev = _evidence(lec, f)
             if ev:
                 strong = any(src in ("recorded", RECENT) for src, _ in ev)
                 best = _better(best, "Strong" if strong else "Medium")
                 reasons += [f"{label(f)}: {txt}" for _, txt in ev]
+                path = path or [f]
                 continue
             found = False
             for g in ancestors(f):
@@ -69,6 +73,7 @@ def recommend(onto, fields):
                 if ev:
                     best = _better(best, "Medium")
                     reasons.append(f"via parent field {path_text(f, g)}: {ev[0][1]}")
+                    path = path or chain(f, g)
                     found = True
                     break
             if found:
@@ -78,19 +83,21 @@ def recommend(onto, fields):
                 if ev:
                     best = _better(best, "Medium")
                     reasons.append(f"via sub-field {path_text(g, f)}: {ev[0][1]}")
+                    path = path or chain(g, f)[::-1]
                     break
         # lab membership alone is not evidence (test case T3)
         if best:
             lecturers[lec] = {"lecturer": lec, "lab": (lec.memberOf or [None])[0],
-                              "level": best, "reasons": reasons}
+                              "level": best, "reasons": reasons, "path": path}
 
     labs = []
     for lab in onto.Lab.instances():
-        best, reasons = None, []
+        best, reasons, path = None, [], None
         for f in fields:
             if f in lab.focusesOn:
                 best = _better(best, "Strong")
                 reasons.append(f"{label(lab)} focusesOn {label(f)} (direct)")
+                path = path or [f]
                 continue
             parents = [g for g in ancestors(f) if g in lab.focusesOn]
             subs = [g for g in descendants(onto, f) if g in lab.focusesOn]
@@ -98,10 +105,12 @@ def recommend(onto, fields):
                 g = parents[0]
                 best = _better(best, "Medium")
                 reasons.append(f"{label(lab)} focusesOn {label(g)}; interest path {path_text(f, g)}")
+                path = path or chain(f, g)
             elif subs:
                 best = _better(best, "Medium")
                 names = ", ".join(label(g) for g in subs[:3]) + (" ..." if len(subs) > 3 else "")
                 reasons.append(f"{label(lab)} focusesOn sub-fields of {label(f)}: {names}")
+                path = path or chain(subs[0], f)[::-1]
         if not best:
             continue
         members = [d for d in lecturers.values() if d["lab"] == lab]
@@ -113,7 +122,7 @@ def recommend(onto, fields):
             reasons.append("lecturer evidence is only from old data or a related field")
         else:
             reasons.append("supporting lecturers: " + ", ".join(label(m["lecturer"]) for m in members))
-        labs.append({"lab": lab, "level": best, "reasons": reasons})
+        labs.append({"lab": lab, "level": best, "reasons": reasons, "path": path})
 
     def by_level(d):
         return (LEVEL_ORDER[d["level"]], -len(d["reasons"]))
@@ -123,8 +132,11 @@ def recommend(onto, fields):
 
 
 def example_topics(onto, fields):
+    proposed = {t for s in onto.Student.instances() for t in s.proposes}
     out = []
     for t in onto.ThesisTopic.instances():
+        if t in proposed:
+            continue
         for f in t.relatedTo:
             if f in fields or any(a in fields for a in ancestors(f)):
                 out.append(t)

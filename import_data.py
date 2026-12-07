@@ -1,97 +1,183 @@
-# Thesis Lab, Topic & Advisor Exploration (RSBP Final Project)
+import os
+import sys
 
-A knowledge-based system that recommends labs and prospective thesis advisors in the ITS Informatics Department, with the reason behind each recommendation.
+import openpyxl
 
-## Files
+SCHEMA_FILE = "schema_v2.owl"
+DATA_FILE = "RSBP_knowledge_base_data.xlsx"
+OUTPUT_FILE = "ontology_full.owl"
 
-| File | What it is |
-|---|---|
-| `schema_v2.owl` | Ontology schema (classes and properties only). Edited in Protégé |
-| `RSBP_knowledge_base_data.xlsx` | Source data |
-| `import_data.py` | Builds `ontology_full.owl` from the schema + spreadsheet |
-| `ontology_full.owl` | Schema + all individuals. Generated, never edit by hand |
-| `queries.py` | Recommendation logic (the rules) |
-| `app.py` | Streamlit web app |
+HANDBOOK = "handbook 2021"
+PORTAL = "portal 2025-26"
 
-## How to run
+# field with no lab, lecturer, or parent: used for test case T7 (no match)
+EXTRA_FIELDS = [
+    {"id": "QuantumComputing", "name": "Quantum Computing", "parents": []},
+]
 
-Requirements: Python 3.10+, Java (for the HermiT reasoner).
 
-```bash
-pip install owlready2 streamlit openpyxl
-python import_data.py              # re-run whenever the schema or spreadsheet changes
-python -m streamlit run app.py
-```
+def split_ids(cell):
+    if cell is None:
+        return []
+    out = [x.strip() for x in str(cell).split(",")]
+    return [x for x in out if x and x.lower() not in ("unknown", "not found")]
 
-The sidebar shows the reasoner status:
-- `HermiT reasoner ran successfully.`: everything is fine
-- `Reasoner did not run (...)`: Java was not found; the app still works, but inferences come only from `queries.py`
-- `Warning: the ontology is INCONSISTENT`: some data conflicts with the schema; open `ontology_full.owl` in Protégé and run the reasoner to see why
 
-## Ontology
+def rows(wb, sheet):
+    ws = wb[sheet]
+    header = [c.value for c in ws[1]]
+    for r in ws.iter_rows(min_row=2, values_only=True):
+        if any(v is not None for v in r):
+            yield dict(zip(header, r))
 
-Namespace: `http://example.org/rsbp#`
 
-| Property | Characteristic | Purpose |
-|---|---|---|
-| `subFieldOf` | Transitive | Field hierarchy (rule R1) |
-| `writtenBy` / `authorOf` | Inverse of each other | Only one direction needs to be filled in |
-| `hasExperienceIn` | Property chain `authorOf o discusses` | Lecturer expertise inferred from publications (rule R4). Never fill in by hand |
+def read_data(path):
+    wb = openpyxl.load_workbook(path, read_only=True)
+    kb = {"fields": [], "labs": [], "lecturers": [], "focuses": [],
+          "process": None, "publications": [], "topics": [], "warnings": []}
 
-Naming notes:
-- The display-name property is `hasName`, not `name`, because `.name` in owlready2 already holds the IRI local name.
-- `sourceUrl` is `xsd:string`. In schema v1 it was `xsd:anyURI`, which made the ontology inconsistent because owlready2 stores Python strings as `xsd:string`.
-- `evidenceSource` must be exactly one of `recorded`, `portal 2025-26`, `handbook 2021`.
-- The seven classes are disjoint, so the reasoner catches import mistakes such as one individual being both a Lab and a Lecturer.
+    for r in rows(wb, "ResearchField"):
+        kb["fields"].append({"id": r["field_id"], "name": r["name_en"],
+                             "parents": split_ids(r["subFieldOf"])})
+    kb["fields"] += EXTRA_FIELDS
+    field_ids = {f["id"] for f in kb["fields"]}
 
-## Import script (`import_data.py`)
+    def check_fields(ids, where):
+        ok = [f for f in ids if f in field_ids]
+        for f in set(ids) - field_ids:
+            kb["warnings"].append(f"unknown field_id '{f}' in {where}, skipped")
+        return ok
 
-| Ontology element | Source |
-|---|---|
-| `ResearchField` + `subFieldOf` | sheet `ResearchField` |
-| `Lab` | sheet `Lab` |
-| `Lecturer` + `memberOf`, `hasExpertise` | sheet `Lecturer`, only rows with `use_in_ontology = yes` (24 lecturers) |
-| `Lab.focusesOn` | sheet `Lab_focusesOn` |
-| `AdvisingProcess` | sheet `AdvisingProcess` (`Process_General`, linked to every lab) |
-| `Publication`, evidence `handbook 2021` | sheet `Lecturer_evidence`, rows of type *publication topic* (courses are skipped) |
-| `Publication`, evidence `portal 2025-26` | sheet `ExampleTopic`, rows of type *lecturer publication* |
-| `ThesisTopic` | sheet `ExampleTopic`, all other rows |
-| `Student` | `DEMO_STUDENTS` in the script (fictional, one per scenario A, B, C) |
+    for r in rows(wb, "Lab"):
+        kb["labs"].append({"id": r["lab_id"], "name": r["name"], "abbr": r["abbreviation"],
+                           "focus_text": r["stated_focus"], "url": r["source_url"]})
+    lab_ids = {l["id"] for l in kb["labs"]}
 
-Unknown `field_id`s and publications without a selected lecturer are skipped and printed as warnings.
+    for r in rows(wb, "Lecturer"):
+        if str(r["use_in_ontology (suggested)"]).strip().lower() != "yes":
+            continue
+        kb["lecturers"].append({
+            "id": r["lecturer_id"], "name": r["name"], "lab": r["memberOf"],
+            "expertise": check_fields(split_ids(r["hasExpertise (recorded)"]), r["lecturer_id"]),
+            "url": r["profile_url"]})
+    lec_ids = {l["id"] for l in kb["lecturers"]}
 
-## Recommendation logic (`queries.py`)
+    for r in rows(wb, "Lab_focusesOn"):
+        if r["lab_id"] in lab_ids:
+            for f in check_fields([r["focusesOn (field_id)"]], "Lab_focusesOn"):
+                kb["focuses"].append((r["lab_id"], f))
 
-`queries.py` is the contract between the app and the reasoning part. Function names, parameters, and the shape of the returned dicts must not change. Function bodies may be rewritten (e.g. with SPARQL).
+    for r in rows(wb, "AdvisingProcess"):
+        if r["id"] == "Process_General":
+            kb["process"] = {"id": "Process_General", "description": r["description"]}
 
-| Function | Input | Output |
-|---|---|---|
-| `recommend(onto, fields)` | list of `ResearchField` individuals | `{"labs": [{lab, level, reasons}], "lecturers": [{lecturer, lab, level, reasons}]}` |
-| `example_topics(onto, fields)` | list of fields | `ThesisTopic`s related to the fields or their sub-fields |
-| `lab_profile(onto, lab)` | one `Lab` | `{fields, lecturers, topics, processes, unknown}` |
+    n = 0
+    for r in rows(wb, "Lecturer_evidence"):
+        if r["lecturer_id"] not in lec_ids or r["evidence_type"] != "publication topic":
+            continue
+        n += 1
+        kb["publications"].append({
+            "id": f"Pub_H_{n:03d}", "title": r["evidence (from handbook)"], "year": None,
+            "authors": [r["lecturer_id"]], "source": HANDBOOK, "url": r["source_url"],
+            "fields": check_fields(split_ids(r["discusses (field_id) — team mapping"]), f"Lecturer_evidence row {n}")})
 
-Match levels:
+    for r in rows(wb, "ExampleTopic"):
+        fields = check_fields(split_ids(r["relatedTo (field_id) — team mapping"]), r["topic_id"])
+        year = int(r["year"]) if r["year"] and str(r["year"]).isdigit() else None
+        if str(r["source_type"]).startswith("lecturer publication"):
+            authors = [a for a in split_ids(r["relatedLecturer"]) if a in lec_ids]
+            if not authors:
+                kb["warnings"].append(f"{r['topic_id']}: no selected lecturer, skipped")
+                continue
+            kb["publications"].append({
+                "id": f"Pub_{r['topic_id']}", "title": r["title"], "year": year,
+                "authors": authors, "source": PORTAL, "url": r["source_url"], "fields": fields})
+        else:
+            kb["topics"].append({"id": r["topic_id"], "title": r["title"], "year": year,
+                                 "type": r["source_type"], "url": r["source_url"], "fields": fields})
+    return kb
 
-| Level | Condition |
-|---|---|
-| Strong | Field matches directly, with recent (`portal 2025-26`) or `recorded` evidence |
-| Medium | Matches through a parent field or a sub-field, or evidence only from `handbook 2021` |
-| Weak | Only the lab focus matches; no lecturer in that lab has evidence |
 
-Rules applied:
-- A lecturer is recommended only with evidence of expertise; lab membership alone is not enough (test T3).
-- A lecturer from another lab is still recommended if they have evidence (test T4).
-- Matching goes up the hierarchy (parent fields) and down (sub-fields), so every one of the 67 fields returns at least one lab or lecturer.
-- The field hierarchy is also computed in Python, so results stay correct even if the reasoner cannot run.
-- Missing data is shown as unknown, not as "no" (Open World Assumption, test T6). Every lab currently only has the general advising process, so lab-specific requirements are shown as unknown.
-- Results are sorted by level, then by number of supporting reasons.
+def build(kb, schema_path, out_path):
+    from owlready2 import get_ontology
 
-## App (`app.py`)
+    onto = get_ontology("file://" + os.path.abspath(schema_path)).load()
+    F, L, D = {}, {}, {}
 
-Three scenarios: A (has a topic), B (has an interest), C (has chosen a lab). Widgets use id strings, because Streamlit copies widget options and ontology objects cannot be copied (this caused a `RecursionError`).
+    with onto:
+        for f in kb["fields"]:
+            F[f["id"]] = onto.ResearchField(f["id"])
+            F[f["id"]].hasName = [f["name"]]
+        for f in kb["fields"]:
+            F[f["id"]].subFieldOf = [F[p] for p in f["parents"] if p in F]
 
-## Known data issues
+        proc = None
+        if kb["process"]:
+            proc = onto.AdvisingProcess(kb["process"]["id"])
+            proc.description = [kb["process"]["description"]]
 
-- In sheet `ExampleTopic`, the 71 lecturer publications reuse the lecturer's full field list for every title, so a publication can appear to discuss a field it does not. Lecturer-level recommendations are still correct; the publication shown as the reason may not match. Fix: map fields per title.
-- Only 14 example topics (past theses, lab research, lab IP) are available, so many fields have no example topic.
-- None of the 24 selected lecturers has officially recorded expertise (`hasExpertise`); only the PKT lab page lists it, for lecturers not in the selection.
+        for l in kb["labs"]:
+            lab = L[l["id"]] = onto.Lab(l["id"])
+            lab.hasName = [l["name"]]
+            lab.abbreviation = [l["abbr"]]
+            lab.description = [l["focus_text"]]
+            lab.sourceUrl = [l["url"]]
+            if proc:
+                lab.hasProcess = [proc]
+        for lab_id, field_id in kb["focuses"]:
+            L[lab_id].focusesOn.append(F[field_id])
+
+        for d in kb["lecturers"]:
+            lec = D[d["id"]] = onto.Lecturer(d["id"])
+            lec.hasName = [d["name"]]
+            if d["lab"] in L:
+                lec.memberOf = [L[d["lab"]]]
+            lec.hasExpertise = [F[x] for x in d["expertise"]]
+            if d["url"]:
+                lec.sourceUrl = [d["url"]]
+
+        for p in kb["publications"]:
+            pub = onto.Publication(p["id"])
+            pub.title = [p["title"]]
+            pub.evidenceSource = [p["source"]]
+            pub.discusses = [F[x] for x in p["fields"]]
+            pub.writtenBy = [D[a] for a in p["authors"]]
+            if p["year"]:
+                pub.year = [p["year"]]
+            if p["url"]:
+                pub.sourceUrl = [p["url"]]
+
+        for t in kb["topics"]:
+            top = onto.ThesisTopic(t["id"])
+            top.title = [t["title"]]
+            top.sourceType = [t["type"]]
+            top.relatedTo = [F[x] for x in t["fields"]]
+            if t["year"]:
+                top.year = [t["year"]]
+            if t["url"]:
+                top.sourceUrl = [t["url"]]
+
+    onto.save(file=out_path, format="rdfxml")
+    return onto
+
+
+def summary(kb):
+    pubs_h = sum(p["source"] == HANDBOOK for p in kb["publications"])
+    pubs_p = sum(p["source"] == PORTAL for p in kb["publications"])
+    print(f"ResearchField : {len(kb['fields'])}  (incl. {len(EXTRA_FIELDS)} test field for T7)")
+    print(f"Lab           : {len(kb['labs'])}  (focusesOn links: {len(kb['focuses'])})")
+    print(f"Lecturer      : {len(kb['lecturers'])}")
+    print(f"Publication   : {pubs_h + pubs_p}  ({pubs_h} handbook 2021, {pubs_p} portal 2025-26)")
+    print(f"ThesisTopic   : {len(kb['topics'])} examples")
+    for w in kb["warnings"]:
+        print("WARNING:", w)
+
+
+if __name__ == "__main__":
+    for f in (SCHEMA_FILE, DATA_FILE):
+        if not os.path.exists(f):
+            sys.exit(f"File not found: {f} (put it in the same folder as this script)")
+    kb = read_data(DATA_FILE)
+    summary(kb)
+    build(kb, SCHEMA_FILE, OUTPUT_FILE)
+    print(f"Saved {OUTPUT_FILE}")

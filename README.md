@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | 👥 **Tim** | 🟡 **Embun** · 🟢 **Nayla** |
-| 📅 **Deadline FP** | ± 5–12 Desember 2026 (1–2 minggu dari 28 Nov), `[isi tanggal pasti]` |
+| 📅 **Deadline FP** | **16 Desember 2026** (target tim: selesai minggu 7–13 Des) |
 | 📽️ **Slide proposal** | [KBS for Thesis Lab, Topic & Advisor Exploration — Proposal](https://claude.ai/artifact/XEcroazJtXWWv5axAbk3DW) |
 | 📊 **Data** | `RSBP_knowledge_base_data.xlsx` |
 | 💻 **Repo kode** | `[isi link GitHub]` (cara menjalankan: [bagian 10](#10--kode--cara-menjalankan)) |
@@ -55,9 +55,9 @@ Proyek kita memakai **dua** teknik KR: **Ontology** (OWL) dan **Rules** (FOL →
 - [x] ~~Wajib ada prototipe?~~ → **Ya, sistem harus berfungsi.**
 - [x] ~~Format laporan?~~ → **Mengikuti 5 komponen di atas.**
 - [x] Demo proposal → **selesai, tidak ada revisi konsep.**
-- [x] Data mahasiswa fiktif → **dipakai** (keputusan tim; hanya untuk demo, tidak menyangkut data mahasiswa asli).
+- [x] Data mahasiswa → **tidak ada data mahasiswa asli maupun fiktif yang disimpan**. Pengguna aplikasi dijadikan individu `Student` sementara (hanya di memori selama sesi).
 - [x] Validasi → **tanpa pakar**. Memakai "metode lain" yang diizinkan ketentuan: **uji retrospektif** (pembimbing asli TA terdahulu, Hit@5) + **validasi data** (cek pemetaan ke sumber asli).
-- [x] Deadline → **1–2 minggu lagi** (± 5–12 Des 2026).
+- [x] Deadline → **16 Desember 2026**.
 - [ ] Tanggal pasti deadline & format presentasi akhir?
 
 ---
@@ -126,7 +126,7 @@ Diagram versinya ada di **slide 4** proposal.
 | `Publication` | judul publikasi dosen | sheet `ExampleTopic` (tipe *lecturer publication*) |
 | `ThesisTopic` / contoh topik | TA terdahulu, penelitian lab | sheet `ExampleTopic` |
 | `AdvisingProcess` | proses umum pemilihan pembimbing | sheet `AdvisingProcess` |
-| `Student` | **data fiktif** untuk demo (mis. "Embun", hanya nama contoh) | dibuat sendiri |
+| `Student` | Pengguna aplikasi, dibuat saat tombol diklik (`hasInterest` / `proposes` dari isian form), tidak disimpan ke file | aplikasi |
 
 ### 4 jenis penalaran (inti nilai RSBP proyek ini)
 
@@ -200,7 +200,7 @@ Di aplikasi dan kode, ketiga tingkat ini ditulis **Strong / Medium / Weak**.
 | 2.3 | Buat **object property** + karakteristiknya ✅ | 🟡 | Lihat tabel di bawah ⬇️ |
 | 2.4 | Buat **data property** ✅ | 🟡 | `hasName` (**bukan** `name`, karena bentrok dengan `owlready2`), `title`, `year`, `sourceUrl`, `evidenceSource` (*recorded* / *portal 2025-26* / *handbook 2021*), `abbreviation`, `description`, `sourceType` → disimpan sebagai **`schema_v2.owl`** (v2: `sourceUrl` jadi `string`) |
 | 2.5 | Isi **individu** lewat **skrip impor Python** ✅ | 🟡 | `import_data.py` membaca spreadsheet → 67 bidang, 8 lab, 24 dosen, 161 publikasi, 14 contoh topik → `ontology_full.owl`. Kalau data berubah, cukup jalankan ulang |
-| 2.6 | Tambah **mahasiswa fiktif** ✅ | 🟡 | 3 student demo (A, B, C) di `DEMO_STUDENTS` dalam `import_data.py` |
+| 2.6 | Individu **Student** ✅ | 🟡 | Tidak ada mahasiswa demo. Aplikasi membuat individu `Student` dari input pengguna saat dipakai |
 | 2.7 | Jalankan **reasoner** (HermiT) di `ontology_full.owl` ✅ | 🔵 | Konsisten; transitive, inverse, dan property chain sudah diuji di Protégé |
 
 **Object property yang dibutuhkan:**
@@ -269,7 +269,7 @@ SELECT ?lecturer ?lab ?field WHERE {
 | 4.3 | Halaman **input** ✅ | 🟡 | Pilih skenario (punya topik / punya minat / sudah pilih lab), lalu pilih bidang atau lab dari dropdown |
 | 4.4 | Halaman **hasil** ✅ | 🟡 | Daftar lab & dosen + **tingkat kecocokan** + **alasan** (jalur relasinya) + info yang masih *unknown* |
 | 4.5 | Tampilkan **contoh topik** & **proses pembimbingan** ✅ | 🟡 | Untuk skenario B & C |
-| 4.6 | Siapkan data mahasiswa fiktif & skenario demo ✅ | 🟡 | Dari Step 2.6, satu per skenario |
+| 4.6 | Input pengguna jadi individu `Student` ✅ | 🟡 | Tab A: `proposes` + `ThesisTopic`; tab B: `hasInterest` |
 | 4.7 | Uji coba bareng & rapikan tampilan | 🔵 | Coba semua skenario sebelum presentasi |
 | 4.8 | *(Opsional)* Online-kan aplikasi | 🟡 | Mis. Streamlit Community Cloud, supaya dosen bisa buka lewat link |
 | 4.9 | *(Opsional)* Cek syarat ambil TA dengan **Z3** | 🟢 | Materi Propositional Logic |
@@ -318,7 +318,7 @@ Struktur laporan **wajib** mengikuti 5 komponen ketentuan:
 | T4 | Dosen punya publikasi di bidang itu, tapi **beda lab** | Penalaran #2 (property chain) | Dosen tetap muncul (lintas lab) | ☐ |
 | T5 | Mahasiswa **belum punya topik** | Skenario B | Sistem tetap memberi lab + contoh topik dari minat | ☐ |
 | T6 | Info khusus lab **tidak ada** | Penalaran #4 (open world) · Skenario C | Tampil *unknown*, bukan "tidak ada" | ☐ |
-| T7 | **Tidak ada** kecocokan di data | Kasus batas | Sistem bilang belum ditemukan kandidat. ⚠️ Semua 67 bidang sekarang punya rujukan, jadi uji ini butuh satu bidang uji tanpa data | ☐ |
+| T7 | **Tidak ada** kecocokan di data | Kasus batas | Sistem bilang belum ditemukan kandidat. Uji dengan minat **Quantum Computing** (bidang uji tanpa lab, dosen, induk, maupun sub-bidang) | ☐ |
 | T8 | Mahasiswa **sudah punya topik** (judul + bidang) | Skenario A | Lab & dosen + tingkat kecocokan + alasan | ☐ |
 
 ### B. Metrik evaluasi
@@ -381,8 +381,7 @@ File: **`RSBP_knowledge_base_data.xlsx`**
 ## 8. ❓ Pertanyaan untuk Dosen
 
 Demo proposal sudah selesai tanpa revisi. Keputusan yang diambil dicatat di [bagian 1](#1--ketentuan-tugas-resmi). Yang masih perlu dipastikan:
-1. Tanggal pasti deadline FP.
-2. Format presentasi akhir.
+1. Format presentasi akhir.
 
 ---
 
@@ -432,6 +431,7 @@ Demo proposal sudah selesai tanpa revisi. Keputusan yang diambil dicatat di [bag
 | `queries.py` | Logika rekomendasi (aturan) |
 | `app.py` | Aplikasi Streamlit |
 | `requirements.txt` | Daftar library Python |
+| `.streamlit/config.toml` | Tema warna aplikasi |
 
 ### Cara menjalankan
 Butuh Python 3.10+ dan Java (untuk reasoner HermiT).
@@ -455,7 +455,7 @@ Status reasoner tampil di sidebar aplikasi:
 ### Dari mana `import_data.py` mengambil data
 | Elemen ontology | Sumber |
 |---|---|
-| `ResearchField` + `subFieldOf` | sheet `ResearchField` |
+| `ResearchField` + `subFieldOf` | sheet `ResearchField` (+ bidang uji `QuantumComputing` dari `EXTRA_FIELDS`) |
 | `Lab` | sheet `Lab` |
 | `Lecturer` + `memberOf`, `hasExpertise` | sheet `Lecturer`, hanya `use_in_ontology = yes` (24 dosen) |
 | `Lab.focusesOn` | sheet `Lab_focusesOn` |
@@ -463,7 +463,7 @@ Status reasoner tampil di sidebar aplikasi:
 | `Publication` bukti `handbook 2021` | sheet `Lecturer_evidence`, baris *publication topic* (mata kuliah tidak dipakai) |
 | `Publication` bukti `portal 2025-26` | sheet `ExampleTopic`, baris *lecturer publication* |
 | `ThesisTopic` | sheet `ExampleTopic`, baris lainnya |
-| `Student` | `DEMO_STUDENTS` di dalam skrip (fiktif) |
+| `Student` | tidak diimpor; dibuat aplikasi dari input pengguna |
 
 `field_id` yang tidak dikenal dan publikasi tanpa dosen terpilih dilewati dan dicetak sebagai *WARNING*.
 
@@ -472,16 +472,19 @@ Nama fungsi, parameter, dan bentuk hasil **jangan diubah** tanpa kabar. Isinya b
 
 | Fungsi | Input | Output |
 |---|---|---|
-| `recommend(onto, fields)` | list individu `ResearchField` | `{"labs": [{lab, level, reasons}], "lecturers": [{lecturer, lab, level, reasons}]}` |
+| `recommend(onto, fields)` | list individu `ResearchField` | `{"labs": [{lab, level, reasons, path}], "lecturers": [{lecturer, lab, level, reasons, path}]}`. `path` = daftar bidang dari minat ke bidang yang cocok, dipakai untuk diagram |
 | `example_topics(onto, fields)` | list bidang | `ThesisTopic` yang terkait bidang itu atau sub-bidangnya |
 | `lab_profile(onto, lab)` | satu `Lab` | `{fields, lecturers, topics, processes, unknown}` |
 
 Aturan yang sudah diterapkan:
 - Dosen hanya direkomendasikan kalau ada bukti keahlian; sekadar anggota lab tidak cukup (T3).
 - Dosen dari lab lain tetap muncul kalau punya bukti (T4).
-- Pencarian naik ke bidang induk **dan** turun ke sub-bidang, jadi ke-67 bidang selalu punya minimal satu lab atau dosen.
+- Pencarian naik ke bidang induk **dan** turun ke sub-bidang, jadi ke-67 bidang dari spreadsheet selalu punya minimal satu lab atau dosen.
+- `EXTRA_FIELDS` di `import_data.py` menambah satu bidang uji, **Quantum Computing**, tanpa data apa pun, khusus untuk T7.
 - Data yang tidak ada ditampilkan *unknown* (T6). Semua lab baru punya proses umum, jadi syarat khusus lab tampil *unknown*.
 - Hasil diurutkan menurut tingkat, lalu jumlah alasan pendukung.
+- Pengguna aplikasi menjadi individu `Student` (sementara, tidak disimpan): tab A membuat `ThesisTopic` + `proposes`, tab B mengisi `hasInterest`, lalu rekomendasi dibaca dari relasi itu. Topik milik `Student` tidak ikut tampil sebagai contoh topik.
+- Aplikasi memakai 3 tab (A, B, C), ringkasan angka, kartu hasil dengan badge tingkat, dan diagram jalur penalaran (Graphviz) untuk 3 lab dan 5 dosen teratas.
 - Pilihan di widget Streamlit berupa ID teks, karena Streamlit menyalin pilihan dan objek ontology tidak bisa disalin (penyebab `RecursionError`).
 
 ### Masalah data yang sudah diketahui
